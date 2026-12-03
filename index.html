@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gala · Almacén natural en Concordia | Pedidos online</title>
+<meta name="description" content="Armá tu pedido en Gala, almacén natural en Moulins 50, Concordia: granel, sin TACC, frutos secos, yerbas y suplementos. Retirá en el local o pedí envío.">
+<meta name="theme-color" content="#59634C">
+<meta property="og:title" content="Gala · Almacén natural">
+<meta property="og:description" content="Armá tu pedido online y retiralo en Moulins 50, Concordia.">
+<meta property="og:image" content="img/local.jpg">
+<link rel="icon" href="img/isotipo.png">
+<link rel="preload" href="fonts/fraunces-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE everyday: a neighbourhood almacén natural, calm and warm
+   IDEA the store's own shelf: bins with Gala labels, olive counter, cream walls
+   PICTURE real store photo up top, then the products themselves as the main content
+   COLOUR crema ground, olive ink and buttons, beige fields, miel accent for granel
+   TYPE Fraunces italic (brand wordmark) + Montserrat
+   LAYOUT phone: header, short intro, search, chips, 2-col grid, sticky cart bar; laptop: intro split, 4-col grid */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-600-italic.woff2) format("woff2");font-style:italic;font-weight:600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--crema:#F5F1E8;--papel:#FBF8F1;--beige:#E6DCC8;--olive:#59634C;--olive-d:#48513D;--tierra:#6B5848;--miel:#C49A5A;--ink:#2F2A24;--line:#E2D8C4;--ok:#3F7D4E;--err:#A4453A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--crema);color:var(--ink);font:500 15px/1.5 Montserrat,system-ui,sans-serif;margin:0;overflow-x:clip}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:500 16px Montserrat,system-ui,sans-serif;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--papel);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--papel) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.hd img{height:30px;width:auto;display:block}
+.hd nav{display:flex;gap:6px}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--olive);text-decoration:none}
+.ic:hover{background:var(--beige)}
+.ic svg{width:22px;height:22px}
+.intro{display:grid;gap:14px;padding-block:14px 4px}
+.intro .ph{border-radius:22px;overflow:hidden;aspect-ratio:900/855;background:var(--beige)}
+.intro .ph img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font:italic 600 clamp(30px,6vw,46px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em;color:var(--olive);margin:0 0 8px}
+.intro p{margin:0;color:var(--tierra);max-width:46ch}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.perks li{background:var(--papel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--tierra);display:flex;gap:6px;align-items:center}
+.perks svg{width:15px;height:15px;color:var(--olive)}
+@media(min-width:760px){.intro{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding-block:28px 12px}.intro .ph{order:2;max-width:440px;justify-self:end;width:100%}}
+.tools{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:15;background:var(--crema);padding-block:10px 6px}
+.search{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;height:48px;padding-left:14px}
+.search:focus-within{border-color:var(--olive)}
+.search input{flex:1;border:0;outline:0;background:none;height:100%;padding:0 6px}
+.search button{border:0;background:var(--olive);color:#fff;width:44px;height:40px;margin-right:3px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.search svg{width:19px;height:19px}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 0 4px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--papel);border-radius:999px;height:38px;padding:0 15px;font-size:14px;font-weight:700;color:var(--tierra)}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.count{font-size:13px;color:var(--tierra);margin:8px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:24px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:#fff;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.pic{position:relative;aspect-ratio:1;background:#fff;border-bottom:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.noimg{background:var(--beige);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--olive)}
+.pic.noimg img{width:42%;height:auto;object-fit:contain;opacity:.55}
+.pic.noimg span{font-size:12px;font-weight:700}
+.tag{position:absolute;left:8px;top:8px;background:var(--miel);color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.out{background:var(--tierra)}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.name{font-weight:700;font-size:14.5px;line-height:1.3;margin:0}
+.desc{font-size:12.5px;color:var(--tierra);line-height:1.35}
+.price{margin-top:auto;padding-top:8px;font:700 19px/1.1 Montserrat,sans-serif;color:var(--ink);white-space:nowrap}
+.price small{font-size:12px;font-weight:500;color:var(--tierra)}
+.unit{font-size:12px;color:var(--tierra);white-space:nowrap}
+.add{margin-top:10px;height:44px;border-radius:12px;border:0;background:var(--olive);color:#fff;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.add:hover{background:var(--olive-d)}
+.add.alt{background:var(--papel);color:var(--olive);border:1.5px solid var(--olive)}
+.step{margin-top:10px;height:44px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border:1.5px solid var(--olive);border-radius:12px;overflow:hidden}
+.step button{height:100%;border:0;background:var(--olive);color:#fff;font-size:22px;line-height:1}
+.step span{text-align:center;font-weight:700;color:var(--olive)}
+.more{display:block;margin:0 auto 28px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--olive);background:var(--papel);color:var(--olive);font-weight:700;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--tierra)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--crema) 35%)}
+.bar button{width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;border:0;border-radius:16px;background:var(--olive);color:#fff;padding:0 18px;font-weight:700;font-size:15.5px;box-shadow:0 8px 22px rgba(72,81,61,.28)}
+.bar .n{background:#fff;color:var(--olive);border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-right:10px;padding:0 7px}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(47,42,36,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--papel);width:100%;max-width:560px;max-height:92svh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);animation:up .22s ease-out}
+@media(min-width:760px){.veil{align-items:center}.sheet{border-radius:24px;max-height:88vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.sh h2{font:italic 600 24px/1.1 Fraunces,Georgia,serif;color:var(--olive);margin:0}
+.sh button{border:0;background:var(--beige);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sb{overflow-y:auto;padding:14px 18px;flex:1}
+.sf{padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--papel)}
+.wpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.wpick button{height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--tierra)}
+.wpick button[aria-pressed=true]{border-color:var(--olive);background:var(--olive);color:#fff}
+.gprod{display:flex;gap:14px;align-items:center}
+.gprod img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+.fine{font-size:12.5px;color:var(--tierra);margin:6px 0 0}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img,.line .ph0{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--beige);display:block}
+.line .t{font-weight:700;font-size:14px;line-height:1.3}
+.line .s{font-size:12.5px;color:var(--tierra)}
+.mini{display:inline-grid;grid-template-columns:34px auto 34px;align-items:center;border:1.5px solid var(--line);border-radius:10px;margin-top:6px;background:#fff}
+.mini button{height:32px;border:0;background:none;font-size:18px;color:var(--olive)}
+.mini span{font-size:13px;font-weight:700;padding:0 6px;text-align:center;min-width:44px}
+.lp{font-weight:700;white-space:nowrap;text-align:right}
+.rm{display:block;border:0;background:none;color:var(--tierra);font-size:12px;text-decoration:underline;padding:6px 0 0 0;margin-left:auto}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-weight:700}
+.tot b{font-size:22px}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend,label.l{font-weight:700;font-size:13.5px;margin-bottom:6px;display:block;padding:0}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:13.5px;font-weight:700;line-height:1.25}
+.opt label:has(input:checked){border-color:var(--olive);background:#F0F2EA}
+.opt input{accent-color:var(--olive);width:18px;height:18px;flex:none}
+.fld{margin-top:14px}
+.fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:0}
+.fld input:focus,.fld textarea:focus{border-color:var(--olive)}
+.fld textarea{min-height:64px;resize:vertical}
+.fld .e{color:var(--err);font-size:12.5px;margin-top:4px}
+.fld.bad input{border-color:var(--err)}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:14px;background:var(--olive);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border:0;width:100%}
+.wa svg{width:22px;height:22px}
+.wa[aria-disabled=true]{opacity:.5}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));padding-block:8px 28px}
+.how div{background:var(--papel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.how b{font:italic 600 22px Fraunces,Georgia,serif;color:var(--miel);display:block}
+footer{background:var(--olive);color:#EEF0E6;padding-block:28px calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+footer a{color:#fff}
+footer .lg{font:italic 600 30px Fraunces,Georgia,serif;color:#fff}
+footer p{margin:2px 0;font-size:14px}
+.demo{font-size:12px;opacity:.8;margin-top:8px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px;font-weight:700}
+.jump a{color:var(--olive);text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band.tint{background:var(--papel);border-block:1px solid var(--line)}
+h2.sec{font:italic 600 clamp(28px,4.5vw,38px)/1.08 Fraunces,Georgia,serif;color:var(--olive);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--tierra);margin:0 0 18px;max-width:58ch}
+.about{display:grid;gap:22px;align-items:center}
+.about .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--beige);max-width:440px;width:100%;justify-self:center}
+.about .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.about p{margin:0 0 12px;max-width:60ch}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:16px}
+.vals div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.vals b{display:block;color:var(--olive);font-size:15px}
+@media(min-width:760px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.score .big{font:700 44px/1 Montserrat,sans-serif;color:var(--ink)}
+.stars{color:var(--miel);font-size:20px;letter-spacing:2px}
+.score small{display:block;color:var(--tierra);font-size:13px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rev p{margin:0;font-size:15px;line-height:1.5}
+.rev .who{margin-top:auto;font-size:13px;color:var(--tierra);display:flex;justify-content:space-between;gap:8px}
+.rev .who b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px}
+.btn svg{width:19px;height:19px}
+.btn.solid{background:var(--olive);color:#fff}
+.btn.line{border:1.5px solid var(--olive);color:var(--olive);background:#fff}
+.where{display:grid;gap:20px}
+.where .ph{border-radius:22px;overflow:hidden;height:340px;background:var(--beige)}
+.where .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.hours{border-collapse:collapse;width:100%;max-width:380px;font-size:15px;margin-top:6px}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td+td{text-align:right;white-space:nowrap}
+.addr{font-weight:700;font-size:18px;margin:0}
+.mapcard{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard span{position:absolute;left:14px;bottom:14px;background:var(--papel);color:var(--olive);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+@media(min-width:760px){.where{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.where .ph{height:440px}}
+</style>
+
+</head>
+<body>
+<header><div class="wrap hd">
+  <img src="img/logo.png" alt="Gala almacén natural">
+  <nav>
+    <a class="ic" href="https://wa.me/543454188858" aria-label="WhatsApp de Gala"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></a>
+    <a class="ic" href="https://instagram.com/gala.almacennatural" aria-label="Instagram de Gala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="wrap intro">
+    <div class="ph"><img src="img/local.jpg" alt="Semillas a granel en los frascos de Gala"></div>
+    <div>
+      <h1>Armá tu pedido en Gala</h1>
+      <p>Elegí tus productos, mandanos el pedido por WhatsApp y te confirmamos el total y el horario.</p>
+      <ul class="perks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Retiro en Moulins 50, Concordia</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envío a coordinar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Granel por gramos</li>
+      </ul>
+      <nav class="jump" aria-label="Secciones"><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas ★ 5,0</a><a href="#donde">Cómo llegar</a></nav>
+    </div>
+  </section>
+
+  <div class="tools"><div class="wrap">
+    <form class="search" id="sform" role="search">
+      <input id="q" type="search" placeholder="Buscar chía, yerba, maní…" aria-label="Buscar productos" autocomplete="off">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    </form>
+    <div class="chips" id="chips" aria-label="Categorías"></div>
+  </div></div>
+
+  <div class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" type="button" hidden></button>
+  </div>
+
+  <section class="wrap how" aria-label="Cómo funciona">
+    <div><b>1</b>Sumá productos al pedido. Los de granel los elegís por gramos.</div>
+    <div><b>2</b>Tocá “Enviar por WhatsApp”: el pedido llega escrito y listo.</div>
+    <div><b>3</b>Te confirmamos el total y coordinamos retiro o envío.</div>
+  </section>
+
+  <section class="band tint" id="nosotros"><div class="wrap about">
+    <div class="ph"><img src="img/local-frente.jpg" alt="Fachada de Gala en Moulins 50" loading="lazy"></div>
+    <div>
+      <h2 class="sec">Nosotros</h2>
+      <p>Somos Gala, un almacén natural de familia en Concordia. Lo atendemos nosotros, así que cuando venís te recibimos nosotros y charlamos un rato.</p>
+      <p>Queríamos un lugar en el barrio donde conseguir alimentos naturales a buen precio y con alguien que te explique cómo usarlos. Muchas cosas las fraccionamos acá mismo, para que lleves la cantidad que necesitás.</p>
+      <p>Pasá cuando quieras, o armá tu pedido acá y te lo preparamos.</p>
+      <div class="vals">
+        <div><b>Granel</b>Semillas, frutos secos, cereales y especias por gramos.</div>
+        <div><b>Sin TACC</b>Panificados, premezclas y snacks aptos.</div>
+        <div><b>Para entrenar</b>Proteínas, creatina, barritas y geles.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" id="resenas"><div class="wrap">
+    <h2 class="sec">Lo que dicen de Gala</h2>
+    <div class="score"><span class="big">5,0</span><div><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><small>26 opiniones en Google</small></div></div>
+    <div class="revs" id="revs"></div>
+    <div class="btns">
+      <a class="btn solid" href="https://www.google.com/maps?cid=16392150600081024612"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>Dejanos tu reseña</a>
+      <a class="btn line" href="https://www.google.com/maps?cid=16392150600081024612">Ver todas en Google</a>
+    </div>
+  </div></section>
+
+  <section class="band tint" id="donde"><div class="wrap where">
+    <div>
+      <h2 class="sec">Dónde estamos</h2>
+      <p class="addr">Moulins 50, Concordia, Entre Ríos</p>
+      <table class="hours" aria-label="Horarios">
+        <tr><td>Lunes a viernes</td><td>8:30 a 13 y 16:30 a 20</td></tr>
+        <tr><td>Sábados</td><td>8:30 a 13</td></tr>
+        <tr><td>Domingos</td><td>Cerrado</td></tr>
+      </table>
+      <div class="btns">
+        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=-31.3784761,-58.0144771"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+        <a class="btn line" href="https://www.google.com/maps?cid=16392150600081024612">Abrir en Google Maps</a>
+      </div>
+    </div>
+    <a class="mapcard" href="https://www.google.com/maps?cid=16392150600081024612" aria-label="Abrir Gala en Google Maps">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E9E1D0"/>
+        <g stroke="#FBF8F1" stroke-width="14" fill="none"><path d="M-10 70H410M-10 170H410M-10 262H410M60-10V310M170-10V310M290-10V310M370-10V310"/><path d="M-20 300 420 20" stroke-width="18"/></g>
+        <g fill="#D9CFBA"><rect x="75" y="85" width="80" height="70" rx="6"/><rect x="185" y="185" width="90" height="62" rx="6"/><rect x="305" y="85" width="50" height="70" rx="6"/><rect x="75" y="185" width="80" height="62" rx="6"/></g>
+        <circle cx="230" cy="128" r="46" fill="#59634C" opacity=".14"/><path d="M230 150s26-23 26-43a26 26 0 0 0-52 0c0 20 26 43 26 43Z" fill="#59634C"/><circle cx="230" cy="106" r="9" fill="#FBF8F1"/>
+      </svg><span>Gala · Moulins 50</span></a>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="lg">Gala</div><p>Almacén natural</p></div>
+  <div><p>Moulins 50, Concordia, Entre Ríos</p><p>WhatsApp <a href="https://wa.me/543454188858">345 418-8858</a></p><p>Instagram <a href="https://instagram.com/gala.almacennatural">@gala.almacennatural</a></p></div>
+  <div><p id="stamp">Precios y stock en vivo desde el local.</p></div>
+</div></footer>
+
+<div class="bar" id="bar" hidden><button id="openCart" type="button"><span><span class="n" id="barN">0</span>Ver mi pedido</span><span id="barT">$0</span></button></div>
+<div class="veil" id="veil" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+// Snapshot of Base_de_Datos_GALA › Productos (Precio Venta, Stock Actual) on 2/12/2026.
+// API_URL: URL of the "Gala Tienda API" web app. When set, prices and available stock are
+// refreshed on every visit and each order is saved in Pedidos_Clientes before WhatsApp opens.
+const API_URL = 'https://script.google.com/macros/s/AKfycbxoXqs8KNLHFMh5tnNNdQAt6yAvbswHERlHmxQJiJjS0Vso45guwxHmKiXX9XxIF0FS/exec';
+const WA = '543454188858';
+const P = [
+{"id":"PROD014","n":"Almendras non pareil","d":"A granel · EE.UU.","c":"Frutos secos","g":1,"p":44000,"s":0.185},
+{"id":"PROD153","n":"Castaña de pará (brasil)","d":"A granel","c":"Frutos secos","g":1,"p":75150,"s":1.087},
+{"id":"PROD026","n":"Castañas de cajú W4","d":"A granel · Vietnam","c":"Frutos secos","g":1,"p":24965,"s":0.035},
+{"id":"PROD183","n":"Maní con sal especial","d":"A granel","c":"Frutos secos","g":1,"p":7500,"s":1.035},
+{"id":"PROD061","n":"Maní pelado tostado sin sal premium","d":"A granel","c":"Frutos secos","g":1,"p":6500,"s":1.97},
+{"id":"PROD193","n":"Mix de frutos secos especial con pasas","d":"A granel · Pecanes","c":"Frutos secos","g":1,"p":22850,"s":0.735},
+{"id":"PROD192","n":"Mix de frutos secos especial sin pasas","d":"A granel","c":"Frutos secos","g":1,"p":34050,"s":1.84},
+{"id":"PROD382","n":"Mix frutos secos energía","d":"A granel","c":"Frutos secos","g":1,"p":23377,"s":3.0},
+{"id":"PROD062","n":"Nuez mariposa extra light","d":"A granel","c":"Frutos secos","g":1,"p":35142,"s":0.61},
+{"id":"PROD195","n":"Nuez pecan entera","d":"A granel","c":"Frutos secos","g":1,"p":33450,"s":0.565},
+{"id":"PROD200","n":"Pistacho tostado salado con cáscara","d":"A granel","c":"Frutos secos","g":1,"p":52500,"s":1.19},
+{"id":"PROD231","n":"Mix de frutos secos con pasas","d":"50 g · fraccionado en Gala","c":"Frutos secos","g":0,"p":2500,"s":10.0,"noimg":1},
+{"id":"PROD226","n":"Mix europeo con maní, sin pasas","d":"A granel","c":"Frutos secos","g":1,"p":21233,"s":0.0},
+{"id":"PROD227","n":"Mix frutos secos económico","d":"A granel","c":"Frutos secos","g":1,"p":11375,"s":0.0},
+{"id":"PROD232","n":"Mix de frutos secos con pasas","d":"100 g · fraccionado en Gala","c":"Frutos secos","g":0,"p":2400,"s":0.0,"noimg":1},
+{"id":"PROD230","n":"Mix de frutos secos sin pasas","d":"50 g · fraccionado en Gala","c":"Frutos secos","g":0,"p":2000,"s":0.0,"noimg":1},
+{"id":"PROD311","n":"Mix de frutos secos sin pasas","d":"100 g · fraccionado en Gala","c":"Frutos secos","g":0,"p":3200,"s":0.0,"noimg":1},
+{"id":"PROD374","n":"Arándanos rojos secos","d":"A granel","c":"Frutas secas","g":1,"p":36950,"s":0.52},
+{"id":"PROD020","n":"Banana chip en rodajas","d":"A granel","c":"Frutas secas","g":1,"p":19528,"s":0.85},
+{"id":"PROD254","n":"Ciruelas bombón d'Agen sin carozo","d":"A granel","c":"Frutas secas","g":1,"p":17500,"s":1.315},
+{"id":"PROD154","n":"Coco en escamas","d":"A granel","c":"Frutas secas","g":1,"p":23895,"s":0.52},
+{"id":"PROD031","n":"Coco rallado low fat","d":"A granel","c":"Frutas secas","g":1,"p":15614,"s":0.805},
+{"id":"PROD337","n":"Dátiles de Egipto con carozo","d":"A granel","c":"Frutas secas","g":1,"p":12790,"s":3.025},
+{"id":"PROD069","n":"Pasas de uva jumbo gigante","d":"A granel","c":"Frutas secas","g":1,"p":9000,"s":0.565},
+{"id":"PROD198","n":"Pasas de uva sultanina","d":"A granel","c":"Frutas secas","g":1,"p":8000,"s":1.74},
+{"id":"PROD030","n":"Ciruelas bombón d'Agen con carozo","d":"A granel","c":"Frutas secas","g":1,"p":13928,"s":0.0},
+{"id":"PROD375","n":"Duraznos medallón tiernizados","d":"A granel","c":"Frutas secas","g":1,"p":20975,"s":0.0},
+{"id":"PROD036","n":"Dátiles Deglet (Argelia) con carozo","d":"A granel","c":"Frutas secas","g":1,"p":13550,"s":0.0},
+{"id":"PROD313","n":"Dátiles Deglet (Argelia) sin carozo","d":"A granel","c":"Frutas secas","g":1,"p":19029,"s":0.0},
+{"id":"PROD251","n":"Mix de semillas","d":"A granel · Ankas","c":"Semillas","g":1,"p":7609,"s":0.905},
+{"id":"PROD221","n":"Semillas de chía premium","d":"A granel","c":"Semillas","g":1,"p":14300,"s":1.88},
+{"id":"PROD048","n":"Semillas de girasol peladas","d":"A granel","c":"Semillas","g":1,"p":6750,"s":0.65},
+{"id":"PROD209","n":"Semillas de lino","d":"A granel","c":"Semillas","g":1,"p":5881,"s":4.16},
+{"id":"PROD087","n":"Semillas de quinoa blanca peruana","d":"A granel","c":"Semillas","g":1,"p":12301,"s":1.265},
+{"id":"PROD089","n":"Semillas de sésamo integral premium","d":"A granel","c":"Semillas","g":1,"p":4057,"s":1.175},
+{"id":"PROD090","n":"Semillas de sésamo negro","d":"A granel","c":"Semillas","g":1,"p":13947,"s":0.93},
+{"id":"PROD088","n":"Semillas de zapallo selección","d":"A granel","c":"Semillas","g":1,"p":24700,"s":0.812},
+{"id":"PROD317","n":"Almohaditas de limón","d":"200 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":3400,"s":7.0},
+{"id":"PROD171","n":"Granola chocolate","d":"A granel · Pecanes","c":"Desayuno y granolas","g":1,"p":22030,"s":0.495},
+{"id":"PROD222","n":"Granola coco y pasas","d":"A granel · Pecanes","c":"Desayuno y granolas","g":1,"p":19390,"s":0.32},
+{"id":"PROD172","n":"Granola con semillas","d":"A granel · Pecanes","c":"Desayuno y granolas","g":1,"p":18600,"s":1.15},
+{"id":"PROD223","n":"Granola energy","d":"A granel","c":"Desayuno y granolas","g":1,"p":28160,"s":0.18},
+{"id":"PROD173","n":"Granola mix de semillas","d":"A granel","c":"Desayuno y granolas","g":1,"p":7610,"s":1.245},
+{"id":"PROD174","n":"Granola multifibras","d":"A granel","c":"Desayuno y granolas","g":1,"p":18500,"s":1.695},
+{"id":"PROD050","n":"Granola proteica banana y chocolate","d":"Integra · 250 g","c":"Desayuno y granolas","g":0,"p":10752,"s":2.0},
+{"id":"PROD107","n":"Tutucas sin TACC","d":"A granel · Julicroc","c":"Desayuno y granolas","g":1,"p":9851,"s":2.0},
+{"id":"PROD116","n":"Almohaditas de avellana","d":"Granix · 200 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":3400,"s":12.0,"noimg":1},
+{"id":"PROD118","n":"Almohaditas de chocolate","d":"Lasfor · 200 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":3400,"s":5.0,"noimg":1},
+{"id":"PROD117","n":"Almohaditas de frutilla","d":"Granix · 200 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":3400,"s":7.0,"noimg":1},
+{"id":"PROD242","n":"Aritos de colores","d":"150 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":1980,"s":7.0,"noimg":1},
+{"id":"PROD241","n":"Bolitas de chocolate (Burbuja)","d":"130 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":2000,"s":12.0,"noimg":1},
+{"id":"PROD119","n":"Copos de maíz azucarados","d":"Granix · 200 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":2800,"s":8.0,"noimg":1},
+{"id":"PROD120","n":"Copos de maíz sin azúcar","d":"Granix · 150 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":2000,"s":14.0,"noimg":1},
+{"id":"PROD121","n":"Tutucas sin TACC","d":"Julicroc · 100 g · fraccionado en Gala","c":"Desayuno y granolas","g":0,"p":2600,"s":5.0,"noimg":1},
+{"id":"PROD318","n":"Almohaditas de limón","d":"A granel · Granix","c":"Desayuno y granolas","g":1,"p":34678,"s":0.0},
+{"id":"PROD032","n":"Copos de maíz azucarados","d":"A granel · Granix","c":"Desayuno y granolas","g":1,"p":8769,"s":0.0},
+{"id":"PROD033","n":"Copos de maíz sin azúcar","d":"A granel · Granix","c":"Desayuno y granolas","g":1,"p":7362,"s":0.0},
+{"id":"PROD049","n":"Granola 5 semillas","d":"A granel · Nutri Foods","c":"Desayuno y granolas","g":1,"p":13110,"s":0.0},
+{"id":"PROD051","n":"Granola clásica","d":"A granel · Integra","c":"Desayuno y granolas","g":1,"p":26860,"s":0.0},
+{"id":"PROD379","n":"Granola de chocolate","d":"A granel · Nutri Foods","c":"Desayuno y granolas","g":1,"p":19800,"s":0.0},
+{"id":"PROD175","n":"Granola tradicional","d":"A granel · Pecanes","c":"Desayuno y granolas","g":1,"p":19082,"s":0.0},
+{"id":"PROD250","n":"Quinoa pop","d":"A granel · Yin Yang","c":"Desayuno y granolas","g":1,"p":26300,"s":0.0},
+{"id":"PROD301","n":"Arroz carnaroli","d":"Molinos Ala · 500 g","c":"Cereales y arroz","g":0,"p":3450,"s":3.0},
+{"id":"PROD325","n":"Arroz para sushi","d":"Dos Hermanos","c":"Cereales y arroz","g":0,"p":4400,"s":3.0},
+{"id":"PROD138","n":"Arroz yamaní","d":"A granel","c":"Cereales y arroz","g":1,"p":3604,"s":1.5},
+{"id":"PROD018","n":"Avena arrollada instantánea","d":"A granel · Agromar","c":"Cereales y arroz","g":1,"p":3200,"s":4.76},
+{"id":"PROD182","n":"Maíz pisingallo","d":"A granel · Agromar","c":"Cereales y arroz","g":1,"p":1418,"s":5.0},
+{"id":"PROD262","n":"Salvado de avena","d":"A granel · Aventres","c":"Cereales y arroz","g":1,"p":3165,"s":1.0},
+{"id":"PROD139","n":"Avena arrollada instantánea","d":"A granel · Aventre","c":"Cereales y arroz","g":1,"p":4659,"s":0.0},
+{"id":"PROD017","n":"Arveja partida","d":"A granel · Agromar","c":"Legumbres","g":1,"p":1762,"s":7.87},
+{"id":"PROD045","n":"Garbanzos N° 8","d":"A granel","c":"Legumbres","g":1,"p":3800,"s":2.225},
+{"id":"PROD057","n":"Lenteja","d":"A granel · Agromar","c":"Legumbres","g":1,"p":4500,"s":4.055},
+{"id":"PROD202","n":"Poroto adzuki","d":"A granel · Agromar","c":"Legumbres","g":1,"p":3218,"s":4.76},
+{"id":"PROD096","n":"Soja texturizada","d":"A granel · Yin Yang","c":"Legumbres","g":1,"p":4693,"s":1.51},
+{"id":"PROD336","n":"Arveja entera","d":"A granel","c":"Legumbres","g":1,"p":1380,"s":0.0},
+{"id":"PROD371","n":"Arveja partida","d":"1 kg","c":"Legumbres","g":0,"p":8648,"s":0.0},
+{"id":"PROD167","n":"Fécula de mandioca","d":"A granel","c":"Harinas y premezclas","g":1,"p":4200,"s":0.5},
+{"id":"PROD040","n":"Fécula de mandioca sin TACC","d":"Dicomere · 450 g","c":"Harinas y premezclas","g":0,"p":3432,"s":1.0},
+{"id":"PROD039","n":"Fécula de maíz sin TACC","d":"Dicomere · 450 g","c":"Harinas y premezclas","g":0,"p":2500,"s":3.0},
+{"id":"PROD052","n":"Harina de almendra sin piel rebajada","d":"A granel","c":"Harinas y premezclas","g":1,"p":6700,"s":4.63},
+{"id":"PROD053","n":"Harina de arroz","d":"Dimax · 500 g","c":"Harinas y premezclas","g":0,"p":2879,"s":3.0},
+{"id":"PROD176","n":"Harina de arroz","d":"Dicomere · 1 kg","c":"Harinas y premezclas","g":0,"p":4210,"s":3.0},
+{"id":"PROD264","n":"Harina de avena","d":"A granel","c":"Harinas y premezclas","g":1,"p":6000,"s":1.84},
+{"id":"PROD054","n":"Harina de coco","d":"A granel","c":"Harinas y premezclas","g":1,"p":12850,"s":0.5},
+{"id":"PROD320","n":"Harina de fuerza","d":"Morixe","c":"Harinas y premezclas","g":0,"p":2680,"s":3.0},
+{"id":"PROD055","n":"Harina de garbanzo sin TACC","d":"Yin Yang · 250 g","c":"Harinas y premezclas","g":0,"p":2487,"s":2.0},
+{"id":"PROD306","n":"Harina de trigo integral","d":"Morixe · 1 kg","c":"Harinas y premezclas","g":0,"p":1990,"s":1.0},
+{"id":"PROD203","n":"Premezcla dulce","d":"Celidarina · 500 g","c":"Harinas y premezclas","g":0,"p":5100,"s":4.0},
+{"id":"PROD286","n":"Premezcla fainá sin gluten","d":"","c":"Harinas y premezclas","g":0,"p":2544,"s":4.0},
+{"id":"PROD305","n":"Premezcla para cookies sin gluten","d":"Natural Pop","c":"Harinas y premezclas","g":0,"p":3675,"s":3.0},
+{"id":"PROD304","n":"Premezcla para crepes sin gluten","d":"Natural Pop","c":"Harinas y premezclas","g":0,"p":1945,"s":3.0},
+{"id":"PROD300","n":"Premezcla pizza y pan sin gluten","d":"Pureza · 500 g","c":"Harinas y premezclas","g":0,"p":4972,"s":3.0},
+{"id":"PROD204","n":"Premezcla salada","d":"Celidarina · 500 g","c":"Harinas y premezclas","g":0,"p":5300,"s":3.0},
+{"id":"PROD205","n":"Premezcla universal","d":"Delicel · 500 g","c":"Harinas y premezclas","g":0,"p":3814,"s":3.0},
+{"id":"PROD077","n":"Premezcla universal sin TACC con psyllium husk","d":"Dicomere · 450 g","c":"Harinas y premezclas","g":0,"p":2980,"s":2.0},
+{"id":"PROD257","n":"Galletitas de naranja sin TACC","d":"Delicel · 200 g","c":"Sin TACC","g":0,"p":3150,"s":4.0},
+{"id":"PROD258","n":"Pepas de membrillo sin TACC","d":"Delicel · 200 g","c":"Sin TACC","g":0,"p":3150,"s":4.0},
+{"id":"PROD233","n":"Grisines sin gluten","d":"Mar y Almendras","c":"Sin TACC","g":0,"p":4400,"s":5.0,"noimg":1},
+{"id":"PROD237","n":"Pan de molde sin gluten","d":"Mar y Almendras","c":"Sin TACC","g":0,"p":11000,"s":3.0,"noimg":1},
+{"id":"PROD235","n":"Pepas sin gluten","d":"Mar y Almendras","c":"Sin TACC","g":0,"p":3800,"s":8.0,"noimg":1},
+{"id":"PROD236","n":"Pepitos sin gluten","d":"Mar y Almendras","c":"Sin TACC","g":0,"p":4400,"s":9.0,"noimg":1},
+{"id":"PROD234","n":"Semoladas sin gluten","d":"Mar y Almendras","c":"Sin TACC","g":0,"p":4200,"s":0.0,"noimg":1},
+{"id":"PROD252","n":"Anís en granos","d":"A granel","c":"Especias","g":1,"p":33000,"s":1.0},
+{"id":"PROD244","n":"Anís estrellado","d":"A granel · MC","c":"Especias","g":1,"p":53650,"s":0.25},
+{"id":"PROD152","n":"Canela molida","d":"A granel · Centurión","c":"Especias","g":1,"p":24123,"s":0.8},
+{"id":"PROD339","n":"Chimichurri especial","d":"A granel · MC","c":"Especias","g":1,"p":11000,"s":0.68},
+{"id":"PROD224","n":"Comino molido especial","d":"MC · 1 kg","c":"Especias","g":0,"p":13700,"s":0.58},
+{"id":"PROD035","n":"Curry en polvo","d":"Cumana · 1 kg","c":"Especias","g":0,"p":10235,"s":0.515},
+{"id":"PROD034","n":"Cúrcuma en polvo","d":"Cumana · 1 kg","c":"Especias","g":0,"p":13789,"s":0.385},
+{"id":"PROD309","n":"Jengibre en polvo","d":"A granel","c":"Especias","g":1,"p":17650,"s":0.65},
+{"id":"PROD220","n":"Levadura de cerveza","d":"A granel · Mamá Teresa","c":"Especias","g":1,"p":45459,"s":0.9},
+{"id":"PROD063","n":"Orégano selección","d":"MC · 1 kg","c":"Especias","g":0,"p":8827,"s":0.425},
+{"id":"PROD133","n":"Paprika","d":"Centurion · 1 kg","c":"Especias","g":0,"p":17631,"s":0.42},
+{"id":"PROD338","n":"Perejil selección","d":"A granel · MC","c":"Especias","g":1,"p":11000,"s":0.7},
+{"id":"PROD076","n":"Pimentón especial","d":"A granel · MC","c":"Especias","g":1,"p":8188,"s":0.2},
+{"id":"PROD199","n":"Pimienta blanca molida","d":"A granel","c":"Especias","g":1,"p":80641,"s":0.95},
+{"id":"PROD156","n":"Pimienta negra en grano","d":"A granel · Dicomere","c":"Especias","g":1,"p":57800,"s":1.155},
+{"id":"PROD080","n":"Provenzal selección","d":"MC · 1 kg","c":"Especias","g":0,"p":9639,"s":1.085},
+{"id":"PROD083","n":"Romero","d":"A granel · MC","c":"Especias","g":1,"p":13504,"s":0.39},
+{"id":"PROD084","n":"Sal marina fina","d":"Macrozen · 500 g","c":"Especias","g":0,"p":3162,"s":9.0},
+{"id":"PROD206","n":"Sal marina gruesa","d":"Macrozen · 500 g","c":"Especias","g":0,"p":3480,"s":1.0},
+{"id":"PROD207","n":"Sal negra del Himalaya","d":"Salero 100 g","c":"Especias","g":0,"p":4056,"s":1.0},
+{"id":"PROD085","n":"Sal rosa fina del himalaya","d":"A granel","c":"Especias","g":1,"p":5436,"s":2.695},
+{"id":"PROD130","n":"Ajo granulado","d":"50 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":8.0,"noimg":1},
+{"id":"PROD131","n":"Ají molido","d":"Cumana · 30 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":26.0,"noimg":1},
+{"id":"PROD348","n":"Chimichurri especial","d":"fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":13.0,"noimg":1},
+{"id":"PROD228","n":"Comino molido especial","d":"MC · 30 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":12.0,"noimg":1},
+{"id":"PROD123","n":"Curry en polvo","d":"Cumana · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":15.0,"noimg":1},
+{"id":"PROD122","n":"Cúrcuma en polvo","d":"Cumana · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":11.0,"noimg":1},
+{"id":"PROD310","n":"Molinillo con pimienta negra","d":"fraccionado en Gala","c":"Especias","g":0,"p":18000,"s":1.0,"noimg":1},
+{"id":"PROD124","n":"Orégano selección","d":"MC · 20 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":22.0,"noimg":1},
+{"id":"PROD129","n":"Paprika","d":"Centurion · 30 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":11.0,"noimg":1},
+{"id":"PROD349","n":"Perejil deshidratado","d":"fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":12.0,"noimg":1},
+{"id":"PROD126","n":"Pimentón especial","d":"MC · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":27.0,"noimg":1},
+{"id":"PROD125","n":"Pimentón extra ahumado","d":"MC · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":28.0,"noimg":1},
+{"id":"PROD127","n":"Provenzal selección","d":"MC · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":17.0,"noimg":1},
+{"id":"PROD128","n":"Romero","d":"MC · 20 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":20.0,"noimg":1},
+{"id":"PROD208","n":"Sal rosa gruesa","d":"Salero 150 g","c":"Especias","g":0,"p":3143,"s":1.0,"noimg":1},
+{"id":"PROD137","n":"Ajo granulado","d":"A granel","c":"Especias","g":1,"p":25826,"s":0.0},
+{"id":"PROD155","n":"Ají molido","d":"A granel · Cumana","c":"Especias","g":1,"p":12210,"s":0.0},
+{"id":"PROD074","n":"Pimentón extra ahumado especial","d":"A granel · MC","c":"Especias","g":1,"p":8439,"s":0.0},
+{"id":"PROD341","n":"Clavo de olor","d":"A granel","c":"Yerbas e infusiones","g":1,"p":75290,"s":0.97},
+{"id":"PROD261","n":"Flor de hibiscus","d":"A granel · Hierbas Del Oasis","c":"Yerbas e infusiones","g":1,"p":45690,"s":1.15},
+{"id":"PROD381","n":"Menta egipcia","d":"A granel · Oasis","c":"Yerbas e infusiones","g":1,"p":14950,"s":2.0},
+{"id":"PROD263","n":"Moringa","d":"A granel · Hierbas Del Oasis","c":"Yerbas e infusiones","g":1,"p":37100,"s":0.925},
+{"id":"PROD302","n":"Té Mix 8 Blend","d":"Inti Zen","c":"Yerbas e infusiones","g":0,"p":5890,"s":2.0},
+{"id":"PROD097","n":"Té de frutos rojos","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":2912,"s":6.0},
+{"id":"PROD098","n":"Té de limón, miel y jengibre","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":2840,"s":3.0},
+{"id":"PROD099","n":"Té de manzana, canela y miel","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":2912,"s":5.0},
+{"id":"PROD102","n":"Té de manzanilla","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":1642,"s":5.0},
+{"id":"PROD100","n":"Té de tilo","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":2657,"s":6.0},
+{"id":"PROD103","n":"Té mezcla de hierbas","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":1803,"s":5.0},
+{"id":"PROD303","n":"Té miel y cacao","d":"Inti Zen","c":"Yerbas e infusiones","g":0,"p":6863,"s":2.0},
+{"id":"PROD104","n":"Té negro","d":"Taragüi · 25 saquitos","c":"Yerbas e infusiones","g":0,"p":1139,"s":6.0},
+{"id":"PROD331","n":"Yerba barbacua","d":"Tres Generaciones · 1 kg","c":"Yerbas e infusiones","g":0,"p":10500,"s":6.0},
+{"id":"PROD332","n":"Yerba barbacua","d":"Tres Generaciones · 500 g","c":"Yerbas e infusiones","g":0,"p":6000,"s":7.0},
+{"id":"PROD210","n":"Yerba con hierbas","d":"Jesper · 500 g","c":"Yerbas e infusiones","g":0,"p":4360,"s":2.0},
+{"id":"PROD211","n":"Yerba despalada","d":"Jesper · 500 g","c":"Yerbas e infusiones","g":0,"p":5127,"s":3.0},
+{"id":"PROD110","n":"Yerba mate Campo & Monte","d":"La Merced · 500 g","c":"Yerbas e infusiones","g":0,"p":5751,"s":2.0},
+{"id":"PROD260","n":"Yerba mate Padrón (roja)","d":"Rei Verde · 500 g","c":"Yerbas e infusiones","g":0,"p":5190,"s":2.0},
+{"id":"PROD307","n":"Yerba mate campo sur","d":"La Merced · 500 g","c":"Yerbas e infusiones","g":0,"p":5700,"s":3.0},
+{"id":"PROD112","n":"Yerba mate clásica (blanca)","d":"Rei Verde · 500 g","c":"Yerbas e infusiones","g":0,"p":5762,"s":2.0},
+{"id":"PROD109","n":"Yerba mate con palo barbacuá","d":"La Merced · 500 g","c":"Yerbas e infusiones","g":0,"p":5700,"s":2.0},
+{"id":"PROD287","n":"Yerba mate de campo","d":"La Merced · 500 g","c":"Yerbas e infusiones","g":0,"p":5700,"s":6.0},
+{"id":"PROD308","n":"Yerba mate de monte","d":"La Merced · 500 g","c":"Yerbas e infusiones","g":0,"p":5700,"s":3.0},
+{"id":"PROD111","n":"Yerba mate tradicional","d":"Kalena · 500 g","c":"Yerbas e infusiones","g":0,"p":5003,"s":3.0},
+{"id":"PROD113","n":"Yerba mate tradicional (amarilla)","d":"Rei Verde · 500 g","c":"Yerbas e infusiones","g":0,"p":6703,"s":4.0},
+{"id":"PROD214","n":"Yerba orgánica con hierbas","d":"Roapipo · 500 g","c":"Yerbas e infusiones","g":0,"p":5573,"s":1.0},
+{"id":"PROD215","n":"Yerba orgánica suave","d":"Legado · 500 g","c":"Yerbas e infusiones","g":0,"p":5127,"s":3.0},
+{"id":"PROD216","n":"Yerba tradicional","d":"Jesper · 500 g","c":"Yerbas e infusiones","g":0,"p":4360,"s":2.0},
+{"id":"PROD101","n":"Té Ensueños","d":"Taragüi · 20 saquitos","c":"Yerbas e infusiones","g":0,"p":2016,"s":6.0,"noimg":1},
+{"id":"PROD314","n":"Yerba barbacua","d":"Misiones · 500 g","c":"Yerbas e infusiones","g":0,"p":5000,"s":9.0,"noimg":1},
+{"id":"PROD213","n":"Yerba mate barbacuá","d":"Misiones · 1 kg","c":"Yerbas e infusiones","g":0,"p":9000,"s":6.0,"noimg":1},
+{"id":"PROD380","n":"Stevia en hojas (yerba dulce)","d":"A granel · Oasis","c":"Yerbas e infusiones","g":1,"p":38945,"s":0.0},
+{"id":"PROD259","n":"Yerba mate tradicional (amarilla)","d":"Rei Verde · 1 kg","c":"Yerbas e infusiones","g":0,"p":10840,"s":0.0},
+{"id":"PROD373","n":"Dulce de batata","d":"Dulcor · cajón 2 kg","c":"Untables y dulces","g":0,"p":8648,"s":1.0},
+{"id":"PROD038","n":"Dulce de leche con stevia","d":"Doña Magdalena · 400 g","c":"Untables y dulces","g":0,"p":8617,"s":4.0},
+{"id":"PROD037","n":"Dulce de leche con stevia coco","d":"Doña Magdalena · 400 g","c":"Untables y dulces","g":0,"p":8455,"s":2.0},
+{"id":"PROD372","n":"Dulce de membrillo","d":"Dulcor · cajón 2 kg","c":"Untables y dulces","g":0,"p":10606,"s":1.0},
+{"id":"PROD384","n":"Dulce de membrillo","d":"Buenamaison · 650 g","c":"Untables y dulces","g":0,"p":9800,"s":4.0},
+{"id":"PROD185","n":"Mermelada sin azúcar con stevia arándano","d":"Mermidiet · 400 g","c":"Untables y dulces","g":0,"p":9077,"s":4.0},
+{"id":"PROD186","n":"Mermelada sin azúcar con stevia ciruela","d":"Creciente","c":"Untables y dulces","g":0,"p":6122,"s":4.0},
+{"id":"PROD184","n":"Mermelada sin azúcar con stevia durazno","d":"Creciente","c":"Untables y dulces","g":0,"p":6122,"s":3.0},
+{"id":"PROD187","n":"Mermelada sin azúcar con stevia frutilla","d":"Creciente","c":"Untables y dulces","g":0,"p":6122,"s":4.0},
+{"id":"PROD188","n":"Mermelada sin azúcar con stevia frutilla","d":"Mermidiet · 400 g","c":"Untables y dulces","g":0,"p":8934,"s":4.0},
+{"id":"PROD189","n":"Mermelada sin azúcar con stevia frutos rojos","d":"Mermidiet · 400 g","c":"Untables y dulces","g":0,"p":9077,"s":4.0},
+{"id":"PROD070","n":"Pasta de maní","d":"A granel · Entrenuts","c":"Untables y dulces","g":1,"p":9800,"s":5.1},
+{"id":"PROD294","n":"Pasta de maní crocante","d":"Entrenuts · 370 g","c":"Untables y dulces","g":0,"p":4105,"s":3.0},
+{"id":"PROD071","n":"Pasta de maní natural","d":"Entrenuts · 370 g","c":"Untables y dulces","g":0,"p":4105,"s":5.0},
+{"id":"PROD295","n":"Pasta de maní stevia","d":"Entrenuts · 370 g","c":"Untables y dulces","g":0,"p":4105,"s":3.0},
+{"id":"PROD140","n":"Azúcar impalpable","d":"A granel · Centurion","c":"Endulzantes","g":1,"p":5337,"s":1.5},
+{"id":"PROD019","n":"Azúcar mascabo","d":"Ba La Ju · 500 g","c":"Endulzantes","g":0,"p":4350,"s":3.0},
+{"id":"PROD283","n":"Azúcar mascabo","d":"Ledesma","c":"Endulzantes","g":0,"p":3384,"s":2.0},
+{"id":"PROD142","n":"Azúcar negra","d":"A granel · Centurion","c":"Endulzantes","g":1,"p":5691,"s":0.485},
+{"id":"PROD159","n":"Edulcorante eritritol","d":"Dicomere · 200 g","c":"Endulzantes","g":0,"p":9900,"s":2.0},
+{"id":"PROD165","n":"Edulcorante stevia en polvo","d":"Jual · doypack 220 g","c":"Endulzantes","g":0,"p":10629,"s":4.0},
+{"id":"PROD166","n":"Edulcorante stevia en polvo","d":"Jual · frasco 110 g","c":"Endulzantes","g":0,"p":6736,"s":6.0},
+{"id":"PROD161","n":"Edulcorante stevia líquida","d":"Jual · 60 cc","c":"Endulzantes","g":0,"p":3514,"s":5.0},
+{"id":"PROD163","n":"Edulcorante stevia líquida","d":"Jual · 125 cc","c":"Endulzantes","g":0,"p":4725,"s":5.0},
+{"id":"PROD164","n":"Edulcorante stevia líquida","d":"Jual · 250 cc","c":"Endulzantes","g":0,"p":7140,"s":4.0,"noimg":1},
+{"id":"PROD190","n":"Miel pura de eucaliptus","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":27.0,"noimg":1},
+{"id":"PROD191","n":"Miel pura de pradera","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":3.0,"noimg":1},
+{"id":"PROD157","n":"Edulcorante clásico","d":"Creciente · 250 cc","c":"Endulzantes","g":0,"p":2429,"s":0.0},
+{"id":"PROD160","n":"Edulcorante stevia en sobres","d":"Jual · 100 sobres","c":"Endulzantes","g":0,"p":5245,"s":0.0},
+{"id":"PROD162","n":"Edulcorante stevia líquida Best","d":"Jual · 110 cc","c":"Endulzantes","g":0,"p":6722,"s":0.0},
+{"id":"PROD158","n":"Edulcorante con stevia","d":"Creciente · 250 cc","c":"Endulzantes","g":0,"p":2342,"s":0.0,"noimg":1},
+{"id":"PROD021","n":"Chocolate 70% cacao sin TACC con stevia","d":"Colonial · 100 g","c":"Chocolates y golosinas","g":0,"p":4891,"s":3.0},
+{"id":"PROD330","n":"Chocolate amargo 60%","d":"Aguila","c":"Chocolates y golosinas","g":0,"p":13300,"s":2.0},
+{"id":"PROD329","n":"Chocolate semiamargo","d":"Aguila","c":"Chocolates y golosinas","g":0,"p":10000,"s":3.0},
+{"id":"PROD022","n":"Chocolate sin azúcar sin TACC","d":"Colonial · 100 g","c":"Chocolates y golosinas","g":0,"p":4598,"s":7.0},
+{"id":"PROD246","n":"Caramelos de jengibre fuerte","d":"Argendiet","c":"Chocolates y golosinas","g":0,"p":150,"s":184.0,"noimg":1},
+{"id":"PROD248","n":"Caramelos de propóleo fuerte","d":"Argendiet","c":"Chocolates y golosinas","g":0,"p":150,"s":164.0,"noimg":1},
+{"id":"PROD114","n":"Chocolatina 70% cacao con stevia sin TACC","d":"Colonial · 5 g · fraccionado en Gala","c":"Chocolates y golosinas","g":0,"p":500,"s":50.0,"noimg":1},
+{"id":"PROD115","n":"Chocolatina de chocolate con leche sin TACC","d":"Colonial · 5 g · fraccionado en Gala","c":"Chocolates y golosinas","g":0,"p":500,"s":76.0,"noimg":1},
+{"id":"PROD299","n":"Chocolate amargo 80% cacao","d":"Aguila · 130 g","c":"Chocolates y golosinas","g":0,"p":12560,"s":0.0},
+{"id":"PROD028","n":"Chocolatinas 70% cacao con stevia sin TACC","d":"Colonial · caja de 50 u","c":"Chocolates y golosinas","g":0,"p":18815,"s":0.0},
+{"id":"PROD029","n":"Chocolatinas de chocolate con leche sin TACC","d":"Colonial · caja de 50 u","c":"Chocolates y golosinas","g":0,"p":16228,"s":0.0},
+{"id":"PROD245","n":"Caramelos de eucaliptus","d":"Argendiet","c":"Chocolates y golosinas","g":0,"p":150,"s":0.0,"noimg":1},
+{"id":"PROD247","n":"Caramelos de jengibre suave","d":"Argendiet","c":"Chocolates y golosinas","g":0,"p":150,"s":0.0,"noimg":1},
+{"id":"PROD249","n":"Caramelos de propóleo suave","d":"Argendiet","c":"Chocolates y golosinas","g":0,"p":150,"s":0.0,"noimg":1},
+{"id":"PROD143","n":"Barrita arándano y almendra","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":1700,"s":15.0},
+{"id":"PROD144","n":"Barrita cacao y almendras","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":1700,"s":17.0},
+{"id":"PROD145","n":"Barrita chocolate y cajú","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":1708,"s":23.0},
+{"id":"PROD147","n":"Barrita proteica banana","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":2300,"s":42.0},
+{"id":"PROD148","n":"Barrita proteica chocolate","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":2300,"s":44.0},
+{"id":"PROD149","n":"Barrita proteica frutilla","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":2300,"s":47.0},
+{"id":"PROD151","n":"Barrita zero azúcar","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":1708,"s":6.0},
+{"id":"PROD282","n":"Galletas de arroz dulces","d":"Dos Hermanos","c":"Barritas y snacks","g":0,"p":1325,"s":2.0},
+{"id":"PROD385","n":"Membrillito deportivo","d":"Profecía · 30 g","c":"Barritas y snacks","g":0,"p":1250,"s":28.0},
+{"id":"PROD383","n":"Membrillitos deportivos","d":"Profecía · caja de 28 x 30 g","c":"Barritas y snacks","g":0,"p":18900,"s":1.0},
+{"id":"PROD356","n":"Pancakes chocolate","d":"Entrenuts · 400 g","c":"Barritas y snacks","g":0,"p":11500,"s":3.0},
+{"id":"PROD357","n":"Pancakes queso","d":"Entrenuts · 400 g","c":"Barritas y snacks","g":0,"p":11500,"s":3.0},
+{"id":"PROD358","n":"Pancakes vainilla","d":"Entrenuts · 400 g","c":"Barritas y snacks","g":0,"p":11500,"s":3.0},
+{"id":"PROD081","n":"Quinoa pop con algarroba sin TACC","d":"Yin Yang · 80 g","c":"Barritas y snacks","g":0,"p":1250,"s":6.0},
+{"id":"PROD082","n":"Quinoa pop con arándanos sin TACC","d":"Yin Yang · 80 g","c":"Barritas y snacks","g":0,"p":1402,"s":6.0},
+{"id":"PROD091","n":"Snack de arroz asado","d":"Don Marcos · 80 g","c":"Barritas y snacks","g":0,"p":1100,"s":4.0},
+{"id":"PROD092","n":"Snack de arroz finas hierbas","d":"Don Marcos · 80 g","c":"Barritas y snacks","g":0,"p":1100,"s":2.0},
+{"id":"PROD093","n":"Snack de arroz jamón ahumado","d":"Don Marcos · 80 g","c":"Barritas y snacks","g":0,"p":1100,"s":3.0},
+{"id":"PROD095","n":"Snack de arroz papas fritas","d":"Don Marcos · 80 g","c":"Barritas y snacks","g":0,"p":1100,"s":5.0},
+{"id":"PROD106","n":"Tostadita de arroz sin sal","d":"Don Marcos · 120 g","c":"Barritas y snacks","g":0,"p":1217,"s":8.0},
+{"id":"PROD366","n":"Barrita proteica chocolate y maní","d":"Entrenuts · unidad · fraccionado en Gala","c":"Barritas y snacks","g":0,"p":2100,"s":12.0,"noimg":1},
+{"id":"PROD367","n":"Barrita proteica frutilla","d":"Entrenuts · unidad · fraccionado en Gala","c":"Barritas y snacks","g":0,"p":2100,"s":12.0,"noimg":1},
+{"id":"PROD368","n":"Barrita proteica lemon pie","d":"Entrenuts · unidad · fraccionado en Gala","c":"Barritas y snacks","g":0,"p":2100,"s":12.0,"noimg":1},
+{"id":"PROD369","n":"Barrita proteica naranja y chocolate","d":"Entrenuts · unidad · fraccionado en Gala","c":"Barritas y snacks","g":0,"p":2100,"s":12.0,"noimg":1},
+{"id":"PROD094","n":"Snack de arroz mediterráneo","d":"Don Marcos · 80 g","c":"Barritas y snacks","g":0,"p":1100,"s":4.0,"noimg":1},
+{"id":"PROD105","n":"Tostadita de arroz dulce","d":"Don Marcos · 120 g","c":"Barritas y snacks","g":0,"p":1217,"s":5.0,"noimg":1},
+{"id":"PROD146","n":"Barrita manzana y arándanos","d":"Vitalgy","c":"Barritas y snacks","g":0,"p":1708,"s":0.0},
+{"id":"PROD023","n":"Barrita proteica banana","d":"Integra AFA · 43 g","c":"Barritas y snacks","g":0,"p":2736,"s":0.0},
+{"id":"PROD150","n":"Barrita proteica choco maní","d":"Entrenuts","c":"Barritas y snacks","g":0,"p":2200,"s":0.0},
+{"id":"PROD352","n":"Barritas proteicas chocolate y maní","d":"Entrenuts · caja de 12","c":"Barritas y snacks","g":0,"p":21000,"s":0.0},
+{"id":"PROD353","n":"Barritas proteicas frutilla","d":"Entrenuts · caja de 12","c":"Barritas y snacks","g":0,"p":21000,"s":0.0},
+{"id":"PROD354","n":"Barritas proteicas lemon pie","d":"Entrenuts · caja de 12","c":"Barritas y snacks","g":0,"p":21000,"s":0.0},
+{"id":"PROD355","n":"Barritas proteicas naranja y chocolate","d":"Entrenuts · caja de 12","c":"Barritas y snacks","g":0,"p":21000,"s":0.0},
+{"id":"PROD327","n":"Galletitas cacao y chocolate","d":"Integra","c":"Panificados y galletitas","g":0,"p":4750,"s":6.0},
+{"id":"PROD324","n":"Galletitas con salvado","d":"Cachamai","c":"Panificados y galletitas","g":0,"p":2400,"s":2.0},
+{"id":"PROD326","n":"Galletitas de avena con chips","d":"Cachafaz","c":"Panificados y galletitas","g":0,"p":4500,"s":3.0},
+{"id":"PROD319","n":"Galletitas de avena y cacao","d":"Molino Natural","c":"Panificados y galletitas","g":0,"p":3280,"s":3.0},
+{"id":"PROD168","n":"Galletitas de avena y chía jengibre canela sin azúcar","d":"La Zaranda · 200 g","c":"Panificados y galletitas","g":0,"p":3000,"s":5.0},
+{"id":"PROD169","n":"Galletitas de avena y chía manzana/almendra sin azúcar","d":"La Zaranda · 200 g","c":"Panificados y galletitas","g":0,"p":3000,"s":9.0},
+{"id":"PROD170","n":"Galletitas de avena y chía naranja sin azúcar","d":"La Zaranda · 200 g","c":"Panificados y galletitas","g":0,"p":3000,"s":7.0},
+{"id":"PROD322","n":"Galletitas de avena y granola","d":"Cachafaz","c":"Panificados y galletitas","g":0,"p":4850,"s":3.0},
+{"id":"PROD321","n":"Galletitas de avena y pasas","d":"Molino Natural","c":"Panificados y galletitas","g":0,"p":3280,"s":2.0},
+{"id":"PROD323","n":"Galletitas de avena y pasas","d":"Cachamai","c":"Panificados y galletitas","g":0,"p":2400,"s":2.0},
+{"id":"PROD328","n":"Galletitas de maní y almendras","d":"Integra","c":"Panificados y galletitas","g":0,"p":2550,"s":6.0},
+{"id":"PROD041","n":"Galletitas integrales avena y limón","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":6.0},
+{"id":"PROD044","n":"Galletitas integrales cacao y naranja","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":5.0},
+{"id":"PROD042","n":"Galletitas integrales con coco","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":8.0},
+{"id":"PROD043","n":"Galletitas integrales salvado y limón","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":7.0},
+{"id":"PROD065","n":"Pan rústico doble integral","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":1.0},
+{"id":"PROD068","n":"Pan rústico multicereal","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":2.0},
+{"id":"PROD072","n":"Pepas integrales con algarroba","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":4.0},
+{"id":"PROD067","n":"Pan rústico girasol y lino","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":2.0,"noimg":1},
+{"id":"PROD333","n":"Pepas integrales batata y chía","d":"La Francia","c":"Panificados y galletitas","g":0,"p":3960,"s":3.0,"noimg":1},
+{"id":"PROD335","n":"Pepas integrales membrillo y chía","d":"La Francia","c":"Panificados y galletitas","g":0,"p":3960,"s":1.0,"noimg":1},
+{"id":"PROD334","n":"Pepas integrales membrillo/algarroba","d":"La Francia","c":"Panificados y galletitas","g":0,"p":3960,"s":2.0,"noimg":1},
+{"id":"PROD066","n":"Pan rústico doble salvado","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0},
+{"id":"PROD073","n":"Pepas integrales con avena","d":"Integralia · 220 g","c":"Panificados y galletitas","g":0,"p":3000,"s":0.0},
+{"id":"PROD296","n":"Pan rústico activo (doble avena)","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD297","n":"Pan rústico doble integral","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD229","n":"Pan rústico masa madre","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD196","n":"Pan rústico sin sal","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD197","n":"Pan rústico tres harinas","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD256","n":"Pan salvado","d":"600 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD298","n":"Pan selección calabaza y mascabo","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":8190,"s":0.0,"noimg":1},
+{"id":"PROD266","n":"Bisglicinato de magnesio","d":"Labs Nutrition","c":"Suplementos","g":0,"p":15200,"s":4.0},
+{"id":"PROD278","n":"Citrato de magnesio","d":"Star Nutrition · 60 cápsulas","c":"Suplementos","g":0,"p":18900,"s":2.0},
+{"id":"PROD270","n":"Classic whey protein doypack chocolate","d":"One Fit · 2 lb","c":"Suplementos","g":0,"p":49800,"s":1.0},
+{"id":"PROD271","n":"Classic whey protein doypack vainilla","d":"One Fit · 2 lb","c":"Suplementos","g":0,"p":49800,"s":1.0},
+{"id":"PROD276","n":"Collagen plus limón","d":"Star Nutrition · 360 g","c":"Suplementos","g":0,"p":27650,"s":2.0},
+{"id":"PROD364","n":"Collagen sport naranja","d":"Star Nutrition · 360 g","c":"Suplementos","g":0,"p":24740,"s":1.0},
+{"id":"PROD272","n":"Creatina monohidrato","d":"One Fit · 200 g","c":"Suplementos","g":0,"p":15800,"s":1.0},
+{"id":"PROD277","n":"Creatina monohidrato doypack sin sabor","d":"Star Nutrition · 300 g","c":"Suplementos","g":0,"p":25900,"s":4.0},
+{"id":"PROD365","n":"Creatina monohidrato pote","d":"Star Nutrition · 300 g","c":"Suplementos","g":0,"p":32700,"s":2.0},
+{"id":"PROD350","n":"Fish oil omega 3","d":"ENA · 60 comprimidos","c":"Suplementos","g":0,"p":33000,"s":1.0},
+{"id":"PROD058","n":"Maca negra","d":"150 g","c":"Suplementos","g":0,"p":3450,"s":3.0},
+{"id":"PROD059","n":"Maca rubia","d":"Kallpa · 500 g","c":"Suplementos","g":0,"p":3454,"s":2.0},
+{"id":"PROD060","n":"Magnesio 400","d":"Geonat · 30 comprimidos","c":"Suplementos","g":0,"p":8269,"s":3.0},
+{"id":"PROD360","n":"NAD (nicotinamida adenina dinucleótido)","d":"Gold Nutrition · 30 cápsulas","c":"Suplementos","g":0,"p":22100,"s":1.0},
+{"id":"PROD359","n":"NAD+ con resveratrol","d":"Geonat · 30 comprimidos","c":"Suplementos","g":0,"p":33300,"s":2.0},
+{"id":"PROD273","n":"Omega 3 Dail","d":"One Fit","c":"Suplementos","g":0,"p":26800,"s":1.0},
+{"id":"PROD279","n":"Omega 3 Fish Oil","d":"Star Nutrition · 60 cápsulas","c":"Suplementos","g":0,"p":32650,"s":2.0},
+{"id":"PROD274","n":"Optimus collagen frutilla","d":"One Fit · 240 g","c":"Suplementos","g":0,"p":18500,"s":2.0},
+{"id":"PROD275","n":"Optimus collagen naranja","d":"One Fit · 240 g","c":"Suplementos","g":0,"p":18500,"s":1.0},
+{"id":"PROD361","n":"Proteína vegana chocolate","d":"Mole · 907 g","c":"Suplementos","g":0,"p":47900,"s":1.0},
+{"id":"PROD362","n":"Proteína vegana vainilla caramel","d":"Mole · 907 g","c":"Suplementos","g":0,"p":47900,"s":1.0},
+{"id":"PROD351","n":"Shaker simple 600 ml","d":"ENA","c":"Suplementos","g":0,"p":5900,"s":1.0},
+{"id":"PROD267","n":"Treonato de magnesio","d":"Labs Nutrition","c":"Suplementos","g":0,"p":19900,"s":3.0},
+{"id":"PROD280","n":"Whey protein doypack cookies & cream","d":"Star Nutrition · 2 lb","c":"Suplementos","g":0,"p":97450,"s":2.0},
+{"id":"PROD281","n":"Whey protein doypack vainilla","d":"Star Nutrition · 2 lb","c":"Suplementos","g":0,"p":97450,"s":1.0},
+{"id":"PROD132","n":"Colágeno hidrolizado","d":"Luc Ver · sobre 90 g · fraccionado en Gala","c":"Suplementos","g":0,"p":2850,"s":9.0,"noimg":1},
+{"id":"PROD288","n":"Energy gel limón sin cafeína","d":"Nutremax · unidad · fraccionado en Gala","c":"Suplementos","g":0,"p":2810,"s":9.0,"noimg":1},
+{"id":"PROD289","n":"Energy gel naranja","d":"Nutremax · unidad · fraccionado en Gala","c":"Suplementos","g":0,"p":2810,"s":12.0,"noimg":1},
+{"id":"PROD370","n":"Energy gel triberry","d":"Nutremax · unidad · fraccionado en Gala","c":"Suplementos","g":0,"p":2810,"s":12.0,"noimg":1},
+{"id":"PROD064","n":"Colágeno hidrolizado","d":"Luc Ver · pack de 12 sobres","c":"Suplementos","g":0,"p":28500,"s":0.0},
+{"id":"PROD269","n":"Energy gel limón sin cafeína","d":"Nutremax · caja de 12","c":"Suplementos","g":0,"p":28910,"s":0.0},
+{"id":"PROD268","n":"Energy gel naranja","d":"Nutremax · caja de 12","c":"Suplementos","g":0,"p":28910,"s":0.0},
+{"id":"PROD363","n":"Energy gel triberry","d":"Nutremax · caja de 12","c":"Suplementos","g":0,"p":21339,"s":0.0},
+{"id":"PROD005","n":"Aceite de coco neutro","d":"Entrenuts · 200 cc","c":"Aceites y conservas","g":0,"p":4504,"s":2.0},
+{"id":"PROD006","n":"Aceite de coco neutro","d":"Entrenuts · 360 cc","c":"Aceites y conservas","g":0,"p":7066,"s":2.0},
+{"id":"PROD007","n":"Aceite de coco virgen","d":"Entrenuts · 200 cc","c":"Aceites y conservas","g":0,"p":7660,"s":3.0},
+{"id":"PROD008","n":"Aceite de coco virgen","d":"Entrenuts · 360 cc","c":"Aceites y conservas","g":0,"p":13108,"s":3.0},
+{"id":"PROD001","n":"Aceite de oliva extra virgen orgánico","d":"Dicomere · 250 ml","c":"Aceites y conservas","g":0,"p":11414,"s":4.0},
+{"id":"PROD002","n":"Aceite de oliva extra virgen orgánico","d":"Dicomere · 500 ml","c":"Aceites y conservas","g":0,"p":19675,"s":5.0},
+{"id":"PROD003","n":"Aceite de oliva extra virgen orgánico","d":"Frutos Del Norte · 250 ml","c":"Aceites y conservas","g":0,"p":11267,"s":4.0},
+{"id":"PROD004","n":"Aceite de oliva extra virgen orgánico","d":"Frutos Del Norte · 500 ml","c":"Aceites y conservas","g":0,"p":19322,"s":3.0},
+{"id":"PROD009","n":"Aceitunas negras","d":"Vanoli · doypack 80 g","c":"Aceites y conservas","g":0,"p":1539,"s":5.0},
+{"id":"PROD010","n":"Aceitunas verdes descarozadas","d":"Vanoli · frasco 200 g","c":"Aceites y conservas","g":0,"p":4293,"s":5.0},
+{"id":"PROD136","n":"Aceto balsámico","d":"San Giorgio · 250 cc","c":"Aceites y conservas","g":0,"p":10370,"s":2.0},
+{"id":"PROD135","n":"Aceto balsámico con humo líquido","d":"San Giorgio · 250 cc","c":"Aceites y conservas","g":0,"p":10073,"s":4.0},
+{"id":"PROD046","n":"Ghee manteca clarificada sin TACC","d":"Entrenuts · 150 g","c":"Aceites y conservas","g":0,"p":5871,"s":3.0},
+{"id":"PROD047","n":"Ghee manteca clarificada sin TACC","d":"Entrenuts · 300 g","c":"Aceites y conservas","g":0,"p":11860,"s":2.0},
+{"id":"PROD290","n":"Vinagre de alcohol","d":"Favinco · 1 l","c":"Aceites y conservas","g":0,"p":1850,"s":4.0},
+{"id":"PROD292","n":"Vinagre de manzana","d":"Favinco · 1 l","c":"Aceites y conservas","g":0,"p":3995,"s":4.0},
+{"id":"PROD108","n":"Vinagre de sidra de manzana orgánico","d":"Pampa Gourmet · 250 cc","c":"Aceites y conservas","g":0,"p":9735,"s":1.0},
+{"id":"PROD011","n":"Aceitunas verdes descarozadas","d":"Vanoli · doypack 140 g","c":"Aceites y conservas","g":0,"p":2739,"s":8.0,"noimg":1},
+{"id":"PROD012","n":"Aceitunas verdes descarozadas","d":"Vanoli · doypack 80 g","c":"Aceites y conservas","g":0,"p":1766,"s":8.0,"noimg":1},
+{"id":"PROD291","n":"Vinagre de alcohol","d":"Favinco · 500 ml","c":"Aceites y conservas","g":0,"p":1455,"s":4.0,"noimg":1},
+{"id":"PROD293","n":"Vinagre de manzana","d":"Favinco · 500 ml","c":"Aceites y conservas","g":0,"p":2450,"s":4.0,"noimg":1},
+{"id":"PROD378","n":"Aceite girasol","d":"La Mancera · 900 cc","c":"Aceites y conservas","g":0,"p":4717,"s":0.0,"noimg":1},
+{"id":"PROD376","n":"Agua de azahar sin TACC","d":"Procal · 35 cc","c":"Repostería","g":0,"p":1890,"s":3.0},
+{"id":"PROD340","n":"Bicarbonato de sodio","d":"A granel","c":"Repostería","g":1,"p":3700,"s":1.0},
+{"id":"PROD024","n":"Bicarbonato de sodio sin TACC","d":"A granel · Procal","c":"Repostería","g":1,"p":8700,"s":0.535},
+{"id":"PROD025","n":"Cacao alcalino","d":"A granel","c":"Repostería","g":1,"p":26200,"s":0.71},
+{"id":"PROD218","n":"Chips de chocolate blanco","d":"A granel · Aguila","c":"Repostería","g":1,"p":17615,"s":1.0},
+{"id":"PROD219","n":"Chips de chocolate con leche sin TACC","d":"A granel · Aguila","c":"Repostería","g":1,"p":18450,"s":2.0},
+{"id":"PROD217","n":"Chips de chocolate semiamargo sin TACC","d":"A granel · Aguila","c":"Repostería","g":1,"p":15206,"s":0.69},
+{"id":"PROD377","n":"Esencia de vainilla sin TACC","d":"Procal · 100 cc","c":"Repostería","g":0,"p":2200,"s":4.0},
+{"id":"PROD181","n":"Levadura seca","d":"Levex · 2 sobres de 10 g","c":"Repostería","g":0,"p":1200,"s":17.0},
+{"id":"PROD201","n":"Polvo para hornear","d":"Dicomere · 250 g","c":"Repostería","g":0,"p":5803,"s":2.0},
+{"id":"PROD075","n":"Polvo para hornear sin TACC","d":"A granel · Procal","c":"Repostería","g":1,"p":13542,"s":0.695},
+{"id":"PROD027","n":"Cerezas en almíbar","d":"Dulcor · 200 g","c":"Repostería","g":0,"p":6773,"s":1.0,"noimg":1},
+{"id":"PROD253","n":"Chips de chocolate semiamargo","d":"A granel · Alpino","c":"Repostería","g":1,"p":17500,"s":0.0},
+{"id":"PROD180","n":"Huevos de campo","d":"Maple","c":"Huevos y lácteos","g":0,"p":7000,"s":11.0},
+{"id":"PROD056","n":"Leche de almendras natural sin azúcar","d":"Silk · 1 l","c":"Huevos y lácteos","g":0,"p":4800,"s":4.0},
+{"id":"PROD285","n":"Leche en polvo protein","d":"La Serenisima","c":"Huevos y lácteos","g":0,"p":14556,"s":2.0},
+{"id":"PROD284","n":"Leche en polvo zero lactosa","d":"La Serenisima","c":"Huevos y lácteos","g":0,"p":14150,"s":1.0},
+{"id":"PROD255","n":"Huevos de campo","d":"Media docena","c":"Huevos y lácteos","g":0,"p":1600,"s":4.0,"noimg":1},
+{"id":"PROD177","n":"Huevos blancos N° 1","d":"Docena","c":"Huevos y lácteos","g":0,"p":2301,"s":0.0},
+{"id":"PROD178","n":"Huevos blancos N° 1","d":"Maple","c":"Huevos y lácteos","g":0,"p":5501,"s":0.0},
+{"id":"PROD179","n":"Huevos de campo","d":"Docena","c":"Huevos y lácteos","g":0,"p":3200,"s":0.0},
+{"id":"PROD346","n":"Contenedor acrílico chico","d":"","c":"Bazar","g":0,"p":11330,"s":8.0},
+{"id":"PROD347","n":"Contenedor acrílico grande","d":"","c":"Bazar","g":0,"p":16794,"s":15.0},
+{"id":"PROD342","n":"Especiero apilable 4 compartimientos","d":"","c":"Bazar","g":0,"p":6944,"s":4.0},
+{"id":"PROD345","n":"Huevera deslizante beige","d":"","c":"Bazar","g":0,"p":12500,"s":1.0},
+{"id":"PROD194","n":"Molinillo acero y vidrio","d":"","c":"Bazar","g":0,"p":10000,"s":5.0},
+{"id":"PROD265","n":"Yerbera top","d":"","c":"Bazar","g":0,"p":7500,"s":4.0,"noimg":1},
+{"id":"PROD344","n":"Huevera deslizante blanco","d":"","c":"Bazar","g":0,"p":12236,"s":0.0},
+{"id":"PROD343","n":"Huevera deslizante gris","d":"","c":"Bazar","g":0,"p":12500,"s":0.0}
+];
+const CATS = ["Frutos secos", "Frutas secas", "Semillas", "Desayuno y granolas", "Cereales y arroz", "Legumbres", "Harinas y premezclas", "Sin TACC", "Especias", "Yerbas e infusiones", "Untables y dulces", "Endulzantes", "Chocolates y golosinas", "Barritas y snacks", "Panificados y galletitas", "Suplementos", "Aceites y conservas", "Repostería", "Huevos y lácteos", "Bazar"];
+const W = [100,250,500,1000];
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+const grams = g => g >= 1000 ? (g/1000).toLocaleString('es-AR') + ' kg' : g + ' g';
+const byId = id => P.find(p => p.id === id);
+const img = p => 'img/gala-tienda-' + p.id + '.jpg';
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let cat = 'Todos', q = '', shown = 24;
+const PAGE = 24;
+let cart = {}; // id -> units (packaged) or grams (granel)
+try { cart = JSON.parse(localStorage.getItem('gala-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('gala-cart', JSON.stringify(cart)); } catch (e) {} };
+const lineTotal = (p, v) => p.g ? p.p * v / 1000 : p.p * v;
+const maxOf = p => p.g ? Math.floor(p.s * 1000 / 50) * 50 : Math.floor(p.s);
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>el.hidden=true,1800); }
+
+function chips(){
+  const have = new Set(P.map(p => p.c));
+  const cats = ['Todos', ...CATS.filter(c => have.has(c)), ...[...have].filter(c => !CATS.includes(c))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+}
+function cardBtn(p){
+  if (p.s <= 0) return `<button class="add alt" type="button" data-ask="${p.id}">Avisame cuando llegue</button>`;
+  const v = cart[p.id];
+  if (p.g) return v ? `<button class="add alt" type="button" data-g="${p.id}">${grams(v)} en tu pedido</button>` : `<button class="add" type="button" data-g="${p.id}">Elegir cantidad</button>`;
+  if (v) return `<div class="step"><button type="button" data-m="${p.id}" aria-label="Quitar uno">−</button><span>${v} en el pedido</span><button type="button" data-p="${p.id}" aria-label="Sumar uno">+</button></div>`;
+  return `<button class="add" type="button" data-p="${p.id}">Agregar</button>`;
+}
+function render(){
+  const all = P.filter(p => (cat==='Todos' || p.c===cat) && (!q || norm(p.n+' '+p.d+' '+p.c).includes(norm(q))));
+  const list = all.slice(0, shown);
+  $('#count').textContent = all.length + (all.length===1 ? ' producto' : ' productos') + (cat!=='Todos' ? ' en ' + cat : '');
+  const rest = all.length - list.length;
+  $('#more').hidden = rest <= 0;
+  $('#more').textContent = 'Ver ' + Math.min(rest, PAGE) + ' productos más (quedan ' + rest + ')';
+  $('#grid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <div class="pic${p.noimg?' noimg':''}">${p.noimg ? `<img src="img/isotipo.png" alt=""><span>Foto en camino</span>` : `<img src="${img(p)}" alt="${esc(p.n)}" loading="lazy">`}
+        ${p.s<=0 ? '<span class="tag out">Sin stock</span>' : p.g ? '<span class="tag">Granel</span>' : ''}</div>
+      <div class="body">
+        <h3 class="name">${esc(p.n)}</h3><div class="desc">${esc(p.d)}</div>
+        ${p.g ? `<div class="price">${money(p.p/10)} <small>/ 100 g</small></div><div class="unit">${money(p.p)} el kilo</div>` : `<div class="price">${money(p.p)}</div>`}
+        ${cardBtn(p)}
+      </div>
+    </article>`).join('') : `<p class="empty">No encontramos “${esc(q)}”. Probá con otra palabra o escribinos por WhatsApp.</p>`;
+  bar();
+}
+function bar(){
+  const ids = Object.keys(cart).filter(byId);
+  const tot = ids.reduce((a,id)=>a+lineTotal(byId(id),cart[id]),0);
+  $('#bar').hidden = !ids.length;
+  $('#barN').textContent = ids.length;
+  $('#barT').textContent = money(tot);
+}
+function add(id, d){
+  const p = byId(id); const v = (cart[id]||0) + d;
+  if (v > maxOf(p)) { toast('No tenemos más stock de este producto'); return; }
+  if (v <= 0) delete cart[id]; else cart[id] = v;
+  save(); render(); if (sheetKind==='cart') openCart();
+  if (d>0 && !p.g && !sheetKind) toast('Agregado: ' + p.n);
+}
+
+let sheetKind = null, lastFocus = null;
+function openSheet(html, kind){
+  lastFocus = lastFocus || document.activeElement;
+  sheetKind = kind; const v=$('#veil'); v.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; v.hidden=false; document.body.classList.add('lock');
+}
+function closeSheet(){ $('#veil').hidden=true; $('#veil').innerHTML=''; sheetKind=null; document.body.classList.remove('lock'); if(lastFocus&&lastFocus.focus)lastFocus.focus(); lastFocus=null; }
+const head = t => `<div class="sh"><h2>${t}</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+
+let gSel = 250;
+function openGranel(id){
+  const p = byId(id); gSel = cart[id] || 250; if (gSel > maxOf(p)) gSel = Math.min(100, maxOf(p));
+  const draw = () => openSheet(head('¿Cuánto querés?') + `<div class="sb">
+      <div class="gprod"><img src="${img(p)}" alt=""><div><div class="name">${esc(p.n)}</div><div class="unit">${money(p.p/10)} cada 100 g · ${money(p.p)} el kilo</div></div></div>
+      <div class="wpick">${W.map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===gSel}" ${w>maxOf(p)?'disabled':''}>${grams(w)}</button>`).join('')}</div>
+      <div class="mini" style="display:grid;grid-template-columns:48px 1fr 48px;width:100%"><button type="button" data-wd="-50" aria-label="Menos 50 gramos">−</button><span style="font-size:16px">${grams(gSel)}</span><button type="button" data-wd="50" aria-label="Más 50 gramos">+</button></div>
+      <p class="fine">Lo pesamos al preparar tu pedido, así que el total puede variar unos pesos.</p>
+    </div><div class="sf"><button class="wa" type="button" data-gok="${id}">Agregar ${grams(gSel)} · ${money(p.p*gSel/1000)}</button>${cart[id]?`<button class="rm" type="button" data-grm="${id}" style="margin:8px auto 0">Quitar del pedido</button>`:''}</div>`, 'granel');
+  draw(); openGranel.draw = draw; openGranel.p = p;
+}
+
+let form = {name:'', tel:'', mode:'retiro', addr:'', note:''};
+try { Object.assign(form, JSON.parse(localStorage.getItem('gala-form')||'{}')); } catch(e){}
+let orderId = '';
+function waText(){
+  const ids = Object.keys(cart).filter(byId);
+  const lines = ids.map(id => { const p=byId(id), v=cart[id];
+    return p.g ? `• ${grams(v)} de ${p.n} – ${money(lineTotal(p,v))}` : `• ${v} × ${p.n} (${p.d}) – ${money(lineTotal(p,v))}`; });
+  const tot = ids.reduce((a,id)=>a+lineTotal(byId(id),cart[id]),0);
+  let t = `¡Hola Gala! Quiero hacer este pedido${orderId?' (N° '+orderId+')':''}:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(tot)}\n\nNombre: ${form.name.trim()}\nCelular: ${form.tel.trim()}\nEntrega: ${form.mode==='retiro'?'Retiro en el local':'Envío a domicilio'}`;
+  if (form.mode==='envio' && form.addr.trim()) t += `\nDirección: ${form.addr.trim()}`;
+  if (form.note.trim()) t += `\nNota: ${form.note.trim()}`;
+  return t;
+}
+function openCart(){
+  const ids = Object.keys(cart).filter(byId);
+  if (!ids.length) { closeSheet(); return; }
+  const tot = ids.reduce((a,id)=>a+lineTotal(byId(id),cart[id]),0);
+  const keep = document.activeElement && document.activeElement.id;
+  openSheet(head('Tu pedido') + `<div class="sb">
+    ${ids.map(id => { const p=byId(id), v=cart[id]; return `<div class="line">
+      ${p.noimg?'<span class="ph0"></span>':`<img src="${img(p)}" alt="">`}
+      <div><div class="t">${esc(p.n)}</div><div class="s">${p.g?money(p.p/10)+' / 100 g':esc(p.d)}</div>
+        <div class="mini"><button type="button" ${p.g?`data-gm="${id}"`:`data-m="${id}"`} aria-label="Menos">−</button><span>${p.g?grams(v):v}</span><button type="button" ${p.g?`data-gp="${id}"`:`data-p="${id}"`} aria-label="Más">+</button></div></div>
+      <div><div class="lp">${money(lineTotal(p,v))}</div><button class="rm" type="button" data-del="${id}">Quitar</button></div></div>`; }).join('')}
+    <div class="tot"><span>Total estimado</span><b>${money(tot)}</b></div>
+    <p class="fine">Te confirmamos el total final por WhatsApp. Pagás al retirar o por transferencia.</p>
+    <fieldset><legend>¿Cómo lo recibís?</legend><div class="opt">
+      <label><input type="radio" name="mode" value="retiro" ${form.mode==='retiro'?'checked':''}>Retiro en Moulins 50</label>
+      <label><input type="radio" name="mode" value="envio" ${form.mode==='envio'?'checked':''}>Envío a domicilio</label></div></fieldset>
+    <div class="fld" id="fname"><label class="l" for="name">Tu nombre</label><input id="name" autocomplete="given-name" value="${esc(form.name)}" placeholder="Ej: Sofía"></div>
+    <div class="fld" id="ftel"><label class="l" for="tel">Tu celular</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(form.tel)}" placeholder="Ej: 345 412-3456"></div>
+    ${form.mode==='envio'?`<div class="fld"><label class="l" for="addr">Dirección en Concordia</label><input id="addr" autocomplete="street-address" value="${esc(form.addr)}" placeholder="Calle, número y barrio"></div>`:''}
+    <div class="fld"><label class="l" for="note">Nota (opcional)</label><textarea id="note" placeholder="Ej: paso a retirar el sábado a la mañana">${esc(form.note)}</textarea></div>
+  </div><div class="sf"><a class="wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Enviar pedido por WhatsApp</a></div>`, 'cart');
+  sendHref();
+  if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
+}
+function sendHref(){ const a=$('#send'); if(a) a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText()); }
+const saveForm = () => { try { localStorage.setItem('gala-form', JSON.stringify(form)); } catch(e){} };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (e.target === $('#veil')) { closeSheet(); return; }
+  if (!b) return; const d = b.dataset;
+  if (d.c) { cat = d.c; shown = PAGE; chips(); render(); }
+  else if (b.id === 'more') { shown += PAGE; render(); }
+  else if (d.p) add(d.p, 1);
+  else if (d.m) add(d.m, -1);
+  else if (d.g) openGranel(d.g);
+  else if (d.w) { gSel = +d.w; openGranel.draw(); }
+  else if (d.wd) { const p=openGranel.p; gSel = Math.max(50, Math.min(maxOf(p), gSel + +d.wd)); openGranel.draw(); }
+  else if (d.gok) { cart[d.gok] = gSel; save(); closeSheet(); render(); toast('Agregado: ' + grams(gSel) + ' de ' + byId(d.gok).n); }
+  else if (d.grm) { delete cart[d.grm]; save(); closeSheet(); render(); }
+  else if (d.gp) { const p=byId(d.gp); if (cart[d.gp]+50 > maxOf(p)) toast('No tenemos más stock de este producto'); else { cart[d.gp]+=50; save(); render(); openCart(); } }
+  else if (d.gm) { cart[d.gm]-=50; if (cart[d.gm] < 50) delete cart[d.gm]; save(); render(); openCart(); }
+  else if (d.del) { delete cart[d.del]; save(); render(); openCart(); }
+  else if (d.ask) { const p=byId(d.ask); location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(`¡Hola Gala! ¿Me avisan cuando vuelva a entrar ${p.n} (${p.d})?`); }
+  else if ('close' in d) closeSheet();
+  else if (b.id === 'openCart') openCart();
+  else if (b.id === 'send') {
+    const need = (id, msg) => { const f=$('#f'+id); f.classList.add('bad'); if(!f.querySelector('.e')) f.insertAdjacentHTML('beforeend','<div class="e">'+msg+'</div>'); $('#'+id).focus(); };
+    if (!form.name.trim()) { e.preventDefault(); need('name','Poné tu nombre así sabemos de quién es el pedido.'); return; }
+    if (form.tel.replace(/\D/g,'').length < 8) { e.preventDefault(); need('tel','Poné tu celular así te avisamos cuando esté listo.'); return; }
+    if (API_URL) { e.preventDefault(); placeOrder(b); return; }
+    sendHref();
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { q = t.value.trim(); shown = PAGE; render(); return; }
+  if (['name','tel','addr','note'].includes(t.id)) { form[t.id] = t.value; const f=$('#f'+t.id); if (f && t.value.trim()) { f.classList.remove('bad'); const er=f.querySelector('.e'); if(er) er.remove(); } saveForm(); sendHref(); }
+});
+document.addEventListener('change', e => { if (e.target.name === 'mode') { form.mode = e.target.value; saveForm(); openCart(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetKind) closeSheet(); });
+$('#sform').addEventListener('submit', e => { e.preventDefault(); q = $('#q').value.trim(); render(); $('#q').blur(); $('#count').scrollIntoView({behavior:'smooth',block:'start'}); });
+
+async function live(){
+  if (!API_URL) return;
+  try {
+    const r = await fetch(API_URL, {cache:'no-store'}); const j = await r.json();
+    const seen = new Set();
+    (j.productos||[]).forEach(x => { const p = byId(x.id); if (p) { seen.add(p.id); p.p = +x.precio; p.s = +x.disponible; } });
+    if (seen.size) for (let i = P.length - 1; i >= 0; i--) if (!seen.has(P[i].id)) P.splice(i, 1);
+    Object.keys(cart).forEach(id => { const p = byId(id); if (!p) delete cart[id]; else if (cart[id] > maxOf(p)) { if (maxOf(p) > 0) cart[id] = maxOf(p); else delete cart[id]; } });
+    save();
+    if (j.actualizado) $('#stamp').textContent = 'Precios y stock al ' + j.actualizado + '.';
+    chips(); render();
+  } catch (e) {}
+}
+// Saves the order in the system (Pedidos para retirar) and then opens WhatsApp with its number.
+async function placeOrder(btn){
+  if (placeOrder.busy) return; placeOrder.busy = true;
+  const label = btn.innerHTML; btn.textContent = 'Enviando pedido…';
+  const ids = Object.keys(cart).filter(byId);
+  const body = { nombre: form.name.trim(), telefono: form.tel.trim(), entrega: form.mode, direccion: form.addr.trim(), nota: form.note.trim(), web: '',
+    items: ids.map(id => ({ id, cantidad: byId(id).g ? cart[id] / 1000 : cart[id] })) };
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!j.ok && j.faltan) {
+      placeOrder.busy = false; btn.innerHTML = label;
+      await live(); openCart();
+      toast('Justo se agotó: ' + j.faltan.join(', ') + '. Ajustamos tu pedido.');
+      return;
+    }
+    if (j.ok && j.idPedido) orderId = j.idPedido;
+  } catch (e) { /* if the system can't be reached, the WhatsApp message still carries the order */ }
+  const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText());
+  cart = {}; orderId = ''; save(); closeSheet(); render(); placeOrder.busy = false;
+  location.href = url;
+}
+// Real Google reviews of Gala Almacen natural (copied 3/12/2026), names shortened.
+const R = [
+  ['Excelente atención, calidad y variedad de productos! Se destaca la amabilidad y dedicación en el servicio. Además, tienen la comodidad de poder realizar pedidos por WhatsApp, una muy buena ubicación y facilidad para estacionar.', 'Escuela Consciencia Akáshica', 5],
+  ['Lo mejor en cuanto a precio calidad, los que atienden unos genios, súper amables!', 'Segundo C.', 5],
+  ['Un hermoso emprendimiento familiar, atendido por sus propios dueños.', 'Daniela G.', 5],
+  ['La atención un 10, súper amorosos. Muy bueno en cuanto a precio/calidad.', 'Magdalena L.', 5],
+  ['Excelente atención y asesoramiento! Gran variedad de productos y buenos precios.', 'María Eugenia D.', 4],
+  ['Un lugar mágico que nos ayuda a una vida saludable! Gracias.', 'Daniela M.', 5]
+];
+$('#revs').innerHTML = R.map(([t,n,s]) => `<figure class="rev" style="margin:0"><span class="stars" aria-label="${s} de 5 estrellas">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span><p>“${esc(t)}”</p><figcaption class="who"><b>${esc(n)}</b><span>Google</span></figcaption></figure>`).join('');
+chips(); render(); live();
+}
+</script>
+
+</body>
+</html>
