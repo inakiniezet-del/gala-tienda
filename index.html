@@ -428,7 +428,7 @@ const P = [
 {"id":"PROD125","n":"Pimentón extra ahumado","d":"MC · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":28.0,"noimg":1},
 {"id":"PROD127","n":"Provenzal selección","d":"MC · 25 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":17.0,"noimg":1},
 {"id":"PROD128","n":"Romero","d":"MC · 20 g · fraccionado en Gala","c":"Especias","g":0,"p":1000,"s":20.0,"noimg":1},
-{"id":"PROD208","n":"Sal rosa gruesa","d":"Salero 150 g","c":"Especias","g":0,"p":3143,"s":1.0,"noimg":1},
+{"id":"PROD208","n":"Sal rosa gruesa","d":"Salero 150 g","c":"Especias","g":0,"p":3143,"s":1.0},
 {"id":"PROD137","n":"Ajo granulado","d":"A granel","c":"Especias","g":1,"p":25826,"s":0.0},
 {"id":"PROD155","n":"Ají molido","d":"A granel · Cumana","c":"Especias","g":1,"p":12210,"s":0.0},
 {"id":"PROD074","n":"Pimentón extra ahumado especial","d":"A granel · MC","c":"Especias","g":1,"p":8439,"s":0.0},
@@ -491,8 +491,8 @@ const P = [
 {"id":"PROD161","n":"Edulcorante stevia líquida","d":"Jual · 60 cc","c":"Endulzantes","g":0,"p":3514,"s":5.0},
 {"id":"PROD163","n":"Edulcorante stevia líquida","d":"Jual · 125 cc","c":"Endulzantes","g":0,"p":4725,"s":5.0},
 {"id":"PROD164","n":"Edulcorante stevia líquida","d":"Jual · 250 cc","c":"Endulzantes","g":0,"p":7140,"s":4.0,"noimg":1},
-{"id":"PROD190","n":"Miel pura de eucaliptus","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":27.0,"noimg":1},
-{"id":"PROD191","n":"Miel pura de pradera","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":3.0,"noimg":1},
+{"id":"PROD190","n":"Miel pura de eucaliptus","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":27.0},
+{"id":"PROD191","n":"Miel pura de pradera","d":"1 kg","c":"Endulzantes","g":0,"p":9010,"s":3.0},
 {"id":"PROD157","n":"Edulcorante clásico","d":"Creciente · 250 cc","c":"Endulzantes","g":0,"p":2429,"s":0.0},
 {"id":"PROD160","n":"Edulcorante stevia en sobres","d":"Jual · 100 sobres","c":"Endulzantes","g":0,"p":5245,"s":0.0},
 {"id":"PROD162","n":"Edulcorante stevia líquida Best","d":"Jual · 110 cc","c":"Endulzantes","g":0,"p":6722,"s":0.0},
@@ -573,7 +573,7 @@ const P = [
 {"id":"PROD229","n":"Pan rústico masa madre","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
 {"id":"PROD196","n":"Pan rústico sin sal","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
 {"id":"PROD197","n":"Pan rústico tres harinas","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
-{"id":"PROD256","n":"Pan salvado","d":"600 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0,"noimg":1},
+{"id":"PROD256","n":"Pan salvado","d":"600 g","c":"Panificados y galletitas","g":0,"p":7300,"s":0.0},
 {"id":"PROD298","n":"Pan selección calabaza y mascabo","d":"La Francia · 560 g","c":"Panificados y galletitas","g":0,"p":8190,"s":0.0,"noimg":1},
 {"id":"PROD266","n":"Bisglicinato de magnesio","d":"Labs Nutrition","c":"Suplementos","g":0,"p":15200,"s":4.0},
 {"id":"PROD278","n":"Citrato de magnesio","d":"Star Nutrition · 60 cápsulas","c":"Suplementos","g":0,"p":18900,"s":2.0},
@@ -647,7 +647,7 @@ const P = [
 {"id":"PROD056","n":"Leche de almendras natural sin azúcar","d":"Silk · 1 l","c":"Huevos y lácteos","g":0,"p":4800,"s":4.0},
 {"id":"PROD285","n":"Leche en polvo protein","d":"La Serenisima","c":"Huevos y lácteos","g":0,"p":14556,"s":2.0},
 {"id":"PROD284","n":"Leche en polvo zero lactosa","d":"La Serenisima","c":"Huevos y lácteos","g":0,"p":14150,"s":1.0},
-{"id":"PROD255","n":"Huevos de campo","d":"Media docena","c":"Huevos y lácteos","g":0,"p":1600,"s":4.0,"noimg":1},
+{"id":"PROD255","n":"Huevos de campo","d":"Media docena","c":"Huevos y lácteos","g":0,"p":1600,"s":4.0},
 {"id":"PROD177","n":"Huevos blancos N° 1","d":"Docena","c":"Huevos y lácteos","g":0,"p":2301,"s":0.0},
 {"id":"PROD178","n":"Huevos blancos N° 1","d":"Maple","c":"Huevos y lácteos","g":0,"p":5501,"s":0.0},
 {"id":"PROD179","n":"Huevos de campo","d":"Docena","c":"Huevos y lácteos","g":0,"p":3200,"s":0.0},
@@ -821,12 +821,21 @@ document.addEventListener('change', e => { if (e.target.name === 'mode') { form.
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetKind) closeSheet(); });
 $('#sform').addEventListener('submit', e => { e.preventDefault(); q = $('#q').value.trim(); render(); $('#q').blur(); $('#count').scrollIntoView({behavior:'smooth',block:'start'}); });
 
+const SHEET_CAT = {'Aceites, vinagres y conservas':'Aceites y conservas','Aceites y Vinagres':'Aceites y conservas','Frutos secos y mixes':'Frutos secos','Frutos Secos y Semillas':'Frutos secos','Cereales, arroz y avena':'Cereales y arroz','Cereales y Granos':'Cereales y arroz','Azúcares y endulzantes':'Endulzantes','Granolas y cereales de desayuno':'Desayuno y granolas','Especias y condimentos':'Especias','Untables y mermeladas':'Untables y dulces','DULCES SOLIDOS':'Untables y dulces','Sin TACC (panificados y galletitas)':'Sin TACC','Infusiones y Tés':'Yerbas e infusiones'};
 async function live(){
   if (!API_URL) return;
   try {
     const r = await fetch(API_URL, {cache:'no-store'}); const j = await r.json();
     const seen = new Set();
-    (j.productos||[]).forEach(x => { const p = byId(x.id); if (p) { seen.add(p.id); p.p = +x.precio; p.s = +x.disponible; } });
+    (j.productos||[]).forEach(x => {
+      let p = byId(x.id);
+      if (!p) { // product added to the system after this page was built
+        const n = String(x.nombre||'').toLowerCase().replace(/\s+x\s*[\d.,]+\s*(kg|gr?s?|ml|cc|lt?|u|un)\b.*$/,'').trim();
+        p = { id: x.id, n: n.charAt(0).toUpperCase() + n.slice(1), d: x.porPeso ? 'A granel' : (x.elaborado ? 'Fraccionado en Gala' : ''), c: SHEET_CAT[x.categoria] || x.categoria || 'Otros', g: x.porPeso ? 1 : 0, noimg: 1 };
+        P.push(p);
+      }
+      seen.add(p.id); p.p = +x.precio; p.s = +x.disponible;
+    });
     if (seen.size) for (let i = P.length - 1; i >= 0; i--) if (!seen.has(P[i].id)) P.splice(i, 1);
     Object.keys(cart).forEach(id => { const p = byId(id); if (!p) delete cart[id]; else if (cart[id] > maxOf(p)) { if (maxOf(p) > 0) cart[id] = maxOf(p); else delete cart[id]; } });
     save();
