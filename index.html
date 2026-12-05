@@ -192,9 +192,9 @@ section[id]{scroll-margin-top:calc(116px + env(safe-area-inset-top,0px))}
 .hero h1{font-size:clamp(32px,7vw,52px)}
 .shophd{padding-block:12px 2px}
 .shophd h1{font-size:clamp(28px,6vw,40px)}
-.shophd .ph{border-radius:18px;overflow:hidden;aspect-ratio:8/5;background:var(--beige);margin-bottom:14px}
-.shophd .ph img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:760px){.shophd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:center;padding-top:24px}.shophd .ph{order:2;margin:0}}
+.shophd .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--beige);margin-bottom:14px}
+.shophd .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media(min-width:760px){.shophd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 40px;align-items:center;padding-top:24px}.shophd .ph{order:2;margin:0;aspect-ratio:1;max-width:420px;justify-self:end;width:100%}}
 .hero .ph{aspect-ratio:4/5}
 .shophd p{margin:0;color:var(--tierra);max-width:52ch}
 .bar button .lbl{display:flex;align-items:center;gap:10px}
@@ -377,7 +377,7 @@ section[id]{scroll-margin-top:calc(116px + env(safe-area-inset-top,0px))}
     </ol>
   </section>
   <section class="wrap shophd">
-    <div class="ph"><img src="img/pedido-banner.jpg" alt="Frascos de frutos secos a granel y la estantería de productos de Gala"></div>
+    <div class="ph"><img src="img/estanteria.jpg" alt="La estantería de Gala con yerbas, aceites, snacks y mucho más"></div>
     <div class="txt">
       <h1>Armá tu pedido</h1>
       <p>Elegí tus productos y mandanos el pedido por WhatsApp. Te confirmamos el total y lo retirás en Moulins 50, o coordinamos el envío.</p>
