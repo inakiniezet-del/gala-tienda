@@ -801,7 +801,7 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const money = n => '$' + Math.round(n).toLocaleString('es-AR');
 const grams = g => g >= 1000 ? (g/1000).toLocaleString('es-AR') + ' kg' : g + ' g';
 const byId = id => P.find(p => p.id === id);
-const img = p => 'img/gala-tienda-' + p.id + '.jpg';
+const img = p => 'img/gala-tienda-' + p.id + '.jpg?v=2';
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 let cat = 'Todos', q = '', shown = 24;
 const F = {granel:false, tacc:false, sinaz:false, stevia:false, prote:false, integral:false, org:false, stock:false};
