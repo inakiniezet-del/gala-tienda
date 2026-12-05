@@ -276,7 +276,7 @@ section[id]{scroll-margin-top:calc(116px + env(safe-area-inset-top,0px))}
     </div>
   </section>
   <section class="band tint" id="nosotros"><div class="wrap about">
-    <div class="ph"><img src="img/local-frente2.jpg" alt="Fachada de Gala en Moulins 50" loading="lazy"></div>
+    <div class="ph"><img src="img/local-esquina.jpg" alt="La esquina de Gala con su bandera" loading="lazy"></div>
     <div>
       <h2 class="sec">Nosotros</h2>
       <p>Somos Gala, un almacén natural de familia en Concordia. Lo atendemos nosotros, así que cuando venís te recibimos nosotros y charlamos un rato.</p>
@@ -322,7 +322,7 @@ section[id]{scroll-margin-top:calc(116px + env(safe-area-inset-top,0px))}
   </div>
   <div id="tienda" hidden>
   <section class="wrap shophd">
-    <div class="ph"><img src="img/granel-collage.jpg" alt="La estantería de Gala y los frascos de frutos secos y legumbres a granel"></div>
+    <div class="ph"><img src="img/pedido-banner.jpg" alt="Frascos de frutos secos a granel y la estantería de productos de Gala"></div>
     <div class="txt">
       <h1>Armá tu pedido</h1>
       <p>Elegí tus productos y mandanos el pedido por WhatsApp. Te confirmamos el total y lo retirás en Moulins 50, o coordinamos el envío.</p>
@@ -755,7 +755,7 @@ const isTacc = p => p.c === 'Sin TACC' || /sin tacc|sin gluten/i.test(p.n + ' ' 
 const FL = [['granel','A granel'],['tacc','Sin TACC'],['sinaz','Sin azúcar'],['stevia','Con stevia'],['prote','Proteicos'],['integral','Integrales'],['org','Orgánicos'],['stock','Solo con stock']];
 const FT = {granel: p => p.g, tacc: isTacc, sinaz: p => /sin az[uú]car|0 ?% az/i.test(p.n+' '+p.d), stevia: p => /stevia/i.test(p.n+' '+p.d), prote: p => /prote/i.test(p.n+' '+p.d), integral: p => /integral/i.test(p.n+' '+p.d), org: p => /org[aá]nic/i.test(p.n+' '+p.d), stock: p => p.s > 0};
 const CIMG = {'Frutos secos':'frutos-secos','Frutas secas':'frutos-secos','Desayuno y granolas':'granolas','Semillas':'semillas','Especias':'especias','Harinas y premezclas':'harinas','Cereales y arroz':'harinas','Legumbres':'legumbres','Sin TACC':'sin-tacc','Panificados y galletitas':'panificados','Yerbas e infusiones':'yerbas','Suplementos':'suplementos'};
-const cimg = (c, ps) => CIMG[c] ? 'img/cat-' + CIMG[c] + '.jpg' : ((ps.find(p => !p.noimg) && img(ps.find(p => !p.noimg))) || 'img/isotipo.png');
+const cimg = (c, ps) => ((ps.find(p => !p.noimg) && img(ps.find(p => !p.noimg))) || 'img/isotipo.png');
 const PER_GROUP = 4;
 const PAGE = 24;
 let cart = {}; // id -> units (packaged) or grams (granel)
